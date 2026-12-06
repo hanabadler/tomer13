@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הזמנה לאירוע</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            transition: background-color 0.4s ease, background-image 0.4s ease;
+        }
+
+        /* דוגמאות רקע פנימיות לראש כרטיס ההזמנה */
+        .pattern-gold {
+            background-image: radial-gradient(rgba(251, 191, 36, 0.35) 1.5px, transparent 1.5px),
+                              radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+        .pattern-floral {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f43f5e' fill-opacity='0.14'%3E%3Ccircle cx='30' cy='20' r='5'/%3E%3Ccircle cx='39' cy='27' r='5'/%3E%3Ccircle cx='36' cy='38' r='5'/%3E%3Ccircle cx='24' cy='38' r='5'/%3E%3Ccircle cx='21' cy='27' r='5'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23fbbf24' fill-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .pattern-balloons {
+            background-image: url("data:image/svg+xml,%3Csvg width='90' height='90' viewBox='0 0 90 90' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill-opacity='0.24'%3E%3Cellipse cx='22' cy='24' rx='9' ry='11' fill='%23ef4444'/%3E%3Cpath d='M22 35 Q20 43 23 50' stroke='%23ef4444' stroke-opacity='0.35' fill='none' stroke-width='1.3'/%3E%3Cellipse cx='65' cy='32' rx='8' ry='10' fill='%233b82f6'/%3E%3Cpath d='M65 42 Q67 50 64 57' stroke='%233b82f6' stroke-opacity='0.35' fill='none' stroke-width='1.3'/%3E%3Cellipse cx='44' cy='66' rx='8.5' ry='10.5' fill='%23f59e0b'/%3E%3Cpath d='M44 76.5 Q42 83 45 88' stroke='%23f59e0b' stroke-opacity='0.35' fill='none' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .pattern-sunset {
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='40' viewBox='0 0 80 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 Q20 10 40 20 T80 20' fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1.5'/%3E%3Cpath d='M0 30 Q20 20 40 30 T80 30' fill='none' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='1.5'/%3E%3C/svg%3E");
+        }
+        .pattern-stars {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.5px, transparent 1.5px),
+                              radial-gradient(rgba(125, 211, 252, 0.4) 1px, transparent 1px);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
+        }
+        .pattern-minimal {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+        .pattern-rustic {
+            background-image: url("data:image/svg+xml,%3Csvg width='44' height='44' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22 8 C26 14 26 20 22 26 C18 20 18 14 22 8 Z' fill='%2392400e' fill-opacity='0.12'/%3E%3Ccircle cx='22' cy='33' r='2' fill='%2392400e' fill-opacity='0.15'/%3E%3C/svg%3E");
+        }
+        .pattern-neon {
+            background-image: linear-gradient(to right, rgba(217, 70, 239, 0.22) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(6, 182, 212, 0.22) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .pattern-royal {
+            background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='24' cy='24' r='10' fill='none' stroke='%23fbbf24' stroke-opacity='0.24' stroke-width='1.3'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23fbbf24' fill-opacity='0.3'/%3E%3C/svg%3E");
+        }
+        .pattern-tropical {
+            background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 48 Q16 20 44 16 Q36 44 16 48 Z' fill='%2310b981' fill-opacity='0.15'/%3E%3Ccircle cx='48' cy='48' r='4' fill='%23f59e0b' fill-opacity='0.2'/%3E%3C/svg%3E");
+        }
+        .pattern-champagne {
+            background-image: url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='22' r='3' fill='none' stroke='%23d97706' stroke-opacity='0.25' stroke-width='1.2'/%3E%3Ccircle cx='50' cy='18' r='2' fill='%23d97706' fill-opacity='0.22'/%3E%3Ccircle cx='38' cy='48' r='4' fill='none' stroke='%23d97706' stroke-opacity='0.2' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='54' r='1.8' fill='%23d97706' fill-opacity='0.25'/%3E%3C/svg%3E");
+        }
+        .pattern-geometric {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='15,8 23,22 7,22' fill='%23ec4899' fill-opacity='0.16'/%3E%3Crect x='38' y='12' width='10' height='10' rx='2' transform='rotate(20 43 17)' fill='%233b82f6' fill-opacity='0.16'/%3E%3Ccircle cx='30' cy='44' r='5' fill='%23f59e0b' fill-opacity='0.18'/%3E%3C/svg%3E");
+        }
+
+        /* 12 רקעים מלאים שמקיפים את כל המסך מסביב להזמנה */
+        .page-bg-gold {
+            background-color: #09090b;
+            background-image: radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.28), transparent 45%),
+                              radial-gradient(circle at 80% 85%, rgba(217, 119, 6, 0.24), transparent 50%),
+                              radial-gradient(rgba(251, 191, 36, 0.45) 1.5px, transparent 1.5px),
+                              radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 34px 34px, 17px 17px;
+        }
+        .page-bg-floral {
+            background-color: #ffe4e6;
+            background-image: radial-gradient(circle at 15% 20%, rgba(244, 63, 94, 0.2), transparent 45%),
+                              radial-gradient(circle at 85% 80%, rgba(251, 191, 36, 0.22), transparent 45%),
+                              url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f43f5e' fill-opacity='0.22'%3E%3Ccircle cx='30' cy='20' r='5'/%3E%3Ccircle cx='39' cy='27' r='5'/%3E%3Ccircle cx='36' cy='38' r='5'/%3E%3Ccircle cx='24' cy='38' r='5'/%3E%3Ccircle cx='21' cy='27' r='5'/%3E%3Ccircle cx='30' cy='30' r='3.2' fill='%23f59e0b' fill-opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .page-bg-balloons {
+            background-color: #bae6fd;
+            background-image: radial-gradient(circle at 80% 15%, rgba(244, 63, 94, 0.18), transparent 40%),
+                              radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.2), transparent 45%),
+                              url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 90 90' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill-opacity='0.34'%3E%3Cellipse cx='22' cy='24' rx='9' ry='11' fill='%23ef4444'/%3E%3Cpath d='M22 35 Q20 43 23 50' stroke='%23ef4444' stroke-opacity='0.45' fill='none' stroke-width='1.5'/%3E%3Cellipse cx='65' cy='32' rx='8' ry='10' fill='%232563eb'/%3E%3Cpath d='M65 42 Q67 50 64 57' stroke='%232563eb' stroke-opacity='0.45' fill='none' stroke-width='1.5'/%3E%3Cellipse cx='44' cy='66' rx='8.5' ry='10.5' fill='%23f59e0b'/%3E%3Cpath d='M44 76.5 Q42 83 45 88' stroke='%23f59e0b' stroke-opacity='0.45' fill='none' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .page-bg-sunset {
+            background-color: #fb7185;
+            background-image: linear-gradient(135deg, #f59e0b 0%, #f43f5e 52%, #4f46e5 100%),
+                              url("data:image/svg+xml,%3Csvg width='90' height='45' viewBox='0 0 80 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 Q20 10 40 20 T80 20' fill='none' stroke='%23ffffff' stroke-opacity='0.32' stroke-width='1.6'/%3E%3Cpath d='M0 30 Q20 20 40 30 T80 30' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='1.6'/%3E%3C/svg%3E");
+            background-blend-mode: overlay, normal;
+        }
+        .page-bg-stars {
+            background-color: #020617;
+            background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.28), transparent 55%),
+                              radial-gradient(circle at 85% 90%, rgba(99, 102, 241, 0.3), transparent 50%),
+                              radial-gradient(rgba(255, 255, 255, 0.75) 1.5px, transparent 1.5px),
+                              radial-gradient(rgba(125, 211, 252, 0.55) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 15px 15px;
+        }
+        .page-bg-minimal {
+            background-color: #cbd5e1;
+            background-image: radial-gradient(circle at 50% 20%, #f8fafc, #cbd5e1 80%),
+                              radial-gradient(rgba(71, 85, 105, 0.3) 1.2px, transparent 1.2px);
+            background-size: 100% 100%, 22px 22px;
+        }
+        .page-bg-rustic {
+            background-color: #ede0d4;
+            background-image: radial-gradient(circle at 20% 20%, rgba(217, 119, 6, 0.16), transparent 50%),
+                              url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22 8 C26 14 26 20 22 26 C18 20 18 14 22 8 Z' fill='%2392400e' fill-opacity='0.18'/%3E%3Ccircle cx='22' cy='33' r='2.2' fill='%2392400e' fill-opacity='0.2'/%3E%3C/svg%3E");
+        }
+        .page-bg-neon {
+            background-color: #09090b;
+            background-image: radial-gradient(circle at 15% 20%, rgba(217, 70, 239, 0.32), transparent 45%),
+                              radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.32), transparent 45%),
+                              linear-gradient(to right, rgba(217, 70, 239, 0.25) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(6, 182, 212, 0.25) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        }
+        .page-bg-royal {
+            background-color: #2e1065;
+            background-image: radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.48), transparent 55%),
+                              radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.25), transparent 45%),
+                              url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='24' cy='24' r='10' fill='none' stroke='%23fbbf24' stroke-opacity='0.32' stroke-width='1.5'/%3E%3Ccircle cx='24' cy='24' r='2.4' fill='%23fbbf24' fill-opacity='0.38'/%3E%3C/svg%3E");
+        }
+        .page-bg-tropical {
+            background-color: #a7f3d0;
+            background-image: radial-gradient(circle at 15% 15%, rgba(5, 150, 105, 0.24), transparent 45%),
+                              radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.18), transparent 45%),
+                              url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 48 Q16 20 44 16 Q36 44 16 48 Z' fill='%23059669' fill-opacity='0.22'/%3E%3Ccircle cx='48' cy='48' r='4.5' fill='%23f59e0b' fill-opacity='0.28'/%3E%3C/svg%3E");
+        }
+        .page-bg-champagne {
+            background-color: #fde68a;
+            background-image: radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.75), transparent 55%),
+                              url("data:image/svg+xml,%3Csvg width='76' height='76' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='22' r='3.2' fill='none' stroke='%23d97706' stroke-opacity='0.34' stroke-width='1.4'/%3E%3Ccircle cx='50' cy='18' r='2.2' fill='%23d97706' fill-opacity='0.3'/%3E%3Ccircle cx='38' cy='48' r='4.2' fill='none' stroke='%23d97706' stroke-opacity='0.28' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='54' r='2' fill='%23d97706' fill-opacity='0.32'/%3E%3C/svg%3E");
+        }
+        .page-bg-geometric {
+            background-color: #ddd6fe;
+            background-image: radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.22), transparent 45%),
+                              radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.22), transparent 45%),
+                              url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='15,8 23,22 7,22' fill='%23ec4899' fill-opacity='0.26'/%3E%3Crect x='38' y='12' width='10' height='10' rx='2' transform='rotate(20 43 17)' fill='%233b82f6' fill-opacity='0.26'/%3E%3Ccircle cx='30' cy='44' r='5' fill='%23f59e0b' fill-opacity='0.28'/%3E%3C/svg%3E");
+        }
+
+        .fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between page-bg-gold">
+
+    <!-- סרגל עליון (ללא שם מותג או כותרת מערכת) -->
+    <header id="main-top-bar" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-3xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+            <!-- מעבר מצבים + העתקת קישור -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="inline-flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
+                    <button type="button" id="btn-mode-edit"
+                        class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                        <span>מצב עריכה</span>
+                    </button>
+                    <button type="button" id="btn-mode-view"
+                        class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span>מצב צפייה (תצוגת אורח)</span>
+                    </button>
+                </div>
+
+                <button type="button" id="btn-copy-link-top"
+                    class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    <span>העתק קישור לאורחים</span>
+                </button>
+            </div>
+
+            <!-- סרגל ניהול ריבוי אירועים -->
+            <div id="multi-event-bar" class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center gap-2 flex-1 min-w-[210px]">
+                    <label for="event-selector" class="text-xs font-extrabold text-slate-500 shrink-0">אירוע פעיל:</label>
+                    <select id="event-selector"
+                        class="flex-1 h-9 px-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-white focus:border-indigo-500 outline-none text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" id="btn-new-event"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                        <span>+ אירוע חדש</span>
+                    </button>
+                    <button type="button" id="btn-duplicate-event"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+                        <span>שכפל אירוע</span>
+                    </button>
+                    <button type="button" id="btn-delete-event"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
+                        <span>מחק אירוע</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- תיבת אישור מחיקת אירוע -->
+            <div id="delete-event-confirm-box" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-bold text-rose-900">למחוק את האירוע הנוכחי ואת רשימת המוזמנים שלו?</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btn-confirm-delete-event" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">כן, מחק אירוע</button>
+                    <button type="button" id="btn-cancel-delete-event" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">ביטול</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- סרגל צף במצב צפייה לחזרה לעריכה (מוסתר לאורחים עם ?guest=1) -->
+    <div id="floating-view-bar" class="hidden sticky top-3 z-30 max-w-xl mx-auto px-3 pt-3">
+        <div class="bg-white/95 backdrop-blur border border-slate-200 shadow-lg rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+            <button type="button" id="btn-back-to-edit"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                <span>→ חזור לעריכה</span>
+            </button>
+            <button type="button" id="btn-copy-link-view"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                <span>העתק קישור לאורחים</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- הודעת מערכת צפה -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none">
+        <div class="flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 text-sm font-semibold">
+            <span class="text-emerald-400 font-bold">✓</span>
+            <span id="toast-message">הפעולה בוצעה בהצלחה</span>
+        </div>
+    </div>
+
+    <!-- תוכן מרכזי -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== מצב עריכה ==================== -->
+        <section id="section-edit" class="space-y-6 fade-in">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border border-slate-200 p-5 sm:p-8 space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">פרטי האירוע ועיצוב ההזמנה</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ערוך את פרטי ההזמנה, בחר מספר (1–99) ורקע מעוצב לכל המסך, ועבור למצב צפייה לבדיקה</p>
+                </div>
+
+                <!-- כותרת ותיאור -->
+                <div class="space-y-4">
+                    <div>
+                        <label for="input-title" class="block text-sm font-bold text-slate-800 mb-1.5">כותרת האירוע</label>
+                        <input type="text" id="input-title" placeholder="לדוגמה: חוגגים יום הולדת 13 לדניאל!"
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition text-slate-900 font-medium">
+                    </div>
+
+                    <div>
+                        <label for="input-description" class="block text-sm font-bold text-slate-800 mb-1.5">תיאור / ברכה קצרה לאורחים</label>
+                        <textarea id="input-description" rows="3" placeholder="נשמח מאוד לראותכם משתתפים בשמחתנו וחוגגים איתנו..."
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition text-slate-900"></textarea>
+                    </div>
+                </div>
+
+                <!-- תאריך ושעה -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="input-date" class="block text-sm font-bold text-slate-800 mb-1.5">תאריך האירוע</label>
+                        <input type="date" id="input-date"
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition text-slate-900 font-medium">
+                    </div>
+                    <div>
+                        <label for="input-time" class="block text-sm font-bold text-slate-800 mb-1.5">שעת התחלה</label>
+                        <input type="time" id="input-time"
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition text-slate-900 font-medium">
+                    </div>
+                </div>
+
+                <!-- מיקום וקישור Waze -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="input-location" class="block text-sm font-bold text-slate-800 mb-1.5">שם המקום / כתובת</label>
+                        <input type="text" id="input-location" placeholder="לדוגמה: אולמי הדר, תל אביב"
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition text-slate-900 font-medium">
+                    </div>
+                    <div>
+                        <label for="input-map-link" class="block text-sm font-bold text-slate-800 mb-1.5">קישור ל-Waze (אופציונלי)</label>
+                        <input type="url" id="input-map-link" dir="ltr" placeholder="https://waze.com/ul/..."
+                            class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition text-slate-900 text-left">
+                        <p class="text-xs text-slate-500 mt-1">במצב צפייה יופיע כפתור <strong>"ניווט לשם"</strong> במקום כתובת הקישור</p>
+                    </div>
+                </div>
+
+                <!-- בורר מספרים 1 עד 99 (ללא המילה גיל) -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="input-age" class="text-sm font-bold text-slate-800">🎂 בחירת מספר חגיגי (1–99)</label>
+                        <span class="text-xs text-slate-500">יופיע כמדליון עגול בולט בראש ההזמנה</span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" id="btn-age-minus" aria-label="הקטן מספר"
+                            class="w-11 h-11 rounded-2xl bg-white border border-slate-300 hover:bg-slate-100 active:scale-95 flex items-center justify-center text-slate-800 text-lg font-black shadow-sm transition cursor-pointer">
+                            -
+                        </button>
+
+                        <select id="input-age"
+                            class="flex-1 h-11 px-4 rounded-2xl border border-slate-300 bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none font-bold text-slate-900 text-sm sm:text-base cursor-pointer">
+                            <option value="">ללא מספר</option>
+                        </select>
+
+                        <button type="button" id="btn-age-plus" aria-label="הגדל מספר"
+                            class="w-11 h-11 rounded-2xl bg-white border border-slate-300 hover:bg-slate-100 active:scale-95 flex items-center justify-center text-slate-800 text-lg font-black shadow-sm transition cursor-pointer">
+                            +
+                        </button>
+                    </div>
+
+                    <div class="pt-1">
+                        <span class="block text-xs font-semibold text-slate-500 mb-2">בחירה מהירה:</span>
+                        <div id="quick-age-pills" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- בחירת רקע מתוך 12 סגנונות -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="block text-sm font-bold text-slate-800">בחירת רקע ועיצוב להזמנה ולמסך מסביב (12 סגנונות)</span>
+                        <span id="selected-theme-label" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">זהב ושחור חגיגי</span>
+                    </div>
+                    <div id="theme-selector" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+                </div>
+
+                <!-- כפתור בולט למעבר למצב צפייה -->
+                <div class="pt-4 border-t border-slate-100">
+                    <button type="button" id="btn-bottom-view"
+                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 active:scale-[0.99] text-white font-extrabold text-base shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <span>👁️ עבור למצב צפייה (תצוגת אורח)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- כרטיס ניהול מאשרי הגעה -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border border-slate-200 p-5 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900">רשימת מאשרי הגעה</h2>
+                        <p id="rsvp-summary-text" class="text-xs text-slate-500 mt-0.5">0 מגיעים • 0 לא מגיעים</p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btn-export-csv"
+                            class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer">
+                            ייצוא לאקסל (CSV)
+                        </button>
+                        <button type="button" id="btn-clear-guests"
+                            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
+                            נקה רשימה
+                        </button>
+                    </div>
+                </div>
+
+                <!-- תיבת אישור ניקוי רשימה -->
+                <div id="clear-confirm-box" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-sm font-bold text-rose-900">למחוק את כל רשימת מאשרי ההגעה של אירוע זה?</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btn-confirm-clear-guests" class="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">כן, מחק הכל</button>
+                        <button type="button" id="btn-cancel-clear-guests" class="px-4 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">ביטול</button>
+                    </div>
+                </div>
+
+                <!-- טבלת אורחים -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                                <th class="py-3 px-4">שם פרטי</th>
+                                <th class="py-3 px-4">שם משפחה</th>
+                                <th class="py-3 px-4">טלפון</th>
+                                <th class="py-3 px-4">סטטוס</th>
+                                <th class="py-3 px-4 text-center">מחיקה</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guests-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== מצב צפייה (תצוגת אורח) ==================== -->
+        <section id="section-view" class="hidden max-w-xl mx-auto fade-in">
+            <div id="invitation-card" class="rounded-3xl shadow-2xl border overflow-hidden transition-all duration-300">
+                <!-- חלק עליון של ההזמנה -->
+                <div id="invitation-header-banner" class="relative px-6 sm:px-10 pt-10 pb-9 text-center space-y-4">
+                    <!-- מדליון מספר עגול חגיגי (מספר בלבד 1-99 עם ניצוצות מסביב) -->
+                    <div id="invitation-age-wrapper" class="hidden justify-center">
+                        <div class="relative inline-flex items-center justify-center mx-auto">
+                            <span aria-hidden="true" class="absolute -top-2 -right-3 text-base sm:text-lg animate-pulse select-none">✨</span>
+                            <span aria-hidden="true" class="absolute -bottom-1.5 -left-3 text-base sm:text-lg animate-pulse select-none">✨</span>
+                            <span aria-hidden="true" class="absolute top-1 -left-3.5 text-xs opacity-80 select-none">★</span>
+                            <span aria-hidden="true" class="absolute bottom-1 -right-3.5 text-xs opacity-80 select-none">★</span>
+                            <div id="invitation-age-circle"
+                                class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 flex items-center justify-center shadow-xl">
+                                <span id="invitation-age-number" class="text-4xl sm:text-5xl font-black tracking-tight leading-none">13</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <span id="invitation-top-badge" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">
+                            <span>✨ הנכם מוזמנים</span>
+                        </span>
+                    </div>
+
+                    <h1 id="view-title" class="text-2xl sm:text-4xl font-black tracking-tight leading-snug">
+                        חוגגים אירוע מיוחד
+                    </h1>
+
+                    <p id="view-description" class="text-sm sm:text-base leading-relaxed max-w-md mx-auto whitespace-pre-line">
+                        נשמח מאוד לראותכם משתתפים בשמחתנו וחוגגים איתנו בערב בלתי נשכח.
+                    </p>
+                </div>
+
+                <!-- גוף ההזמנה -->
+                <div id="invitation-body" class="p-6 sm:p-8 space-y-6">
+                    <!-- פרטי מועד ומיקום -->
+                    <div id="invitation-details-box" class="rounded-2xl border p-4 sm:p-5 space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <div id="icon-box-date" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 text-lg">
+                                📅
+                            </div>
+                            <div class="pt-0.5">
+                                <div class="text-xs font-bold opacity-70">מתי נפגשים?</div>
+                                <div id="view-datetime" class="text-base font-extrabold mt-0.5"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start justify-between gap-3 pt-3 border-t border-current/10">
+                            <div class="flex items-start gap-3.5">
+                                <div id="icon-box-location" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 text-lg">
+                                    📍
+                                </div>
+                                <div class="pt-0.5">
+                                    <div class="text-xs font-bold opacity-70">איפה חוגגים?</div>
+                                    <div id="view-location" class="text-base font-extrabold mt-0.5"></div>
+                                </div>
+                            </div>
+
+                            <!-- כפתור ניווט לשם (מוצג אך ורק כשיש קישור Waze) -->
+                            <a id="btn-navigate-waze" href="#" target="_blank" rel="noopener noreferrer"
+                                class="hidden shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-sky-500/25 transition">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                                <span>ניווט לשם</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- אזור אישור הגעה לאורחים -->
+                    <div class="space-y-4 pt-1">
+                        <div class="text-center">
+                            <h2 class="text-base sm:text-lg font-extrabold">נשמח לדעת אם תגיעו לחגוג איתנו</h2>
+                        </div>
+
+                        <!-- כפתורי בחירה ראשיים: אגיע / לא אגיע -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" id="btn-rsvp-yes"
+                                class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-base shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                                <span>✓ אגיע</span>
+                            </button>
+
+                            <button type="button" id="btn-rsvp-no"
+                                class="py-3.5 px-4 rounded-2xl bg-slate-200 hover:bg-slate-300 active:scale-[0.99] text-slate-800 font-extrabold text-base flex items-center justify-center gap-2 transition cursor-pointer">
+                                <span>✕ לא אגיע</span>
+                            </button>
+                        </div>
+
+                        <!-- טופס פרטי אורח שנפתח בלחיצה על "אגיע" -->
+                        <form id="rsvp-yes-form" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5 text-slate-900 fade-in">
+                            <div class="text-sm font-extrabold text-slate-800">איזה כיף! מלאו פרטים לאישור הגעה:</div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="guest-first-name" class="block text-xs font-bold text-slate-700 mb-1">שם פרטי *</label>
+                                    <input type="text" id="guest-first-name" required placeholder="ישראל"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-500 outline-none text-sm font-medium">
+                                </div>
+                                <div>
+                                    <label for="guest-last-name" class="block text-xs font-bold text-slate-700 mb-1">שם משפחה *</label>
+                                    <input type="text" id="guest-last-name" required placeholder="ישראלי"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-500 outline-none text-sm font-medium">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="guest-phone" class="block text-xs font-bold text-slate-700 mb-1">טלפון *</label>
+                                <input type="tel" id="guest-phone" required dir="ltr" placeholder="050-0000000"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-500 outline-none text-sm font-medium text-left">
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 transition cursor-pointer">
+                                שליחת אישור הגעה
+                            </button>
+                        </form>
+
+                        <!-- טופס אופציונלי שנפתח בלחיצה על "לא אגיע" -->
+                        <form id="rsvp-no-form" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 text-slate-900 fade-in">
+                            <div class="text-sm font-extrabold text-slate-800">חבל שלא תוכלו להגיע! נשמח לדעת מי מעדכן:</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="no-first-name" class="block text-xs font-bold text-slate-700 mb-1">שם פרטי (אופציונלי)</label>
+                                    <input type="text" id="no-first-name" placeholder="ישראל"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-slate-500 outline-none text-sm font-medium">
+                                </div>
+                                <div>
+                                    <label for="no-last-name" class="block text-xs font-bold text-slate-700 mb-1">שם משפחה (אופציונלי)</label>
+                                    <input type="text" id="no-last-name" placeholder="ישראלי"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-slate-500 outline-none text-sm font-medium">
+                                </div>
+                            </div>
+                            <button type="submit"
+                                class="w-full py-2.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-sm transition cursor-pointer">
+                                אישור אי-הגעה
+                            </button>
+                        </form>
+
+                        <!-- הודעת תודה לאחר שליחה -->
+                        <div id="rsvp-confirmation-card" class="hidden rounded-2xl p-5 text-center space-y-2 border fade-in">
+                            <div id="rsvp-conf-icon" class="w-12 h-12 rounded-full mx-auto flex items-center justify-center text-xl font-black">✓</div>
+                            <h3 id="rsvp-conf-title" class="text-base sm:text-lg font-extrabold">תודה! אישור ההגעה נקלט</h3>
+                            <p id="rsvp-conf-subtitle" class="text-xs sm:text-sm opacity-85">מחכים לראותכם בשמחה!</p>
+                            <div class="pt-1">
+                                <button type="button" id="btn-reset-rsvp"
+                                    class="text-xs font-bold underline opacity-75 hover:opacity-100 cursor-pointer">
+                                    עדכון בחירה
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_EVENTS_KEY = 'rsvp_multi_events_v4';
+            const STORAGE_ACTIVE_ID_KEY = 'rsvp_active_event_id_v4';
+            const QUICK_AGES = [1, 12, 13, 18, 20, 30, 40, 50, 60, 70, 80];
+
+            // 12 ערכות עיצוב ורקעים מלאים לכל המסך מסביב להזמנה
+            const THEMES = {
+                gold_black: {
+                    name: 'זהב ושחור חגיגי',
+                    pageBgClass: 'page-bg-gold',
+                    previewBg: 'bg-gradient-to-br from-slate-950 via-neutral-900 to-amber-950',
+                    previewDot: 'bg-amber-400',
+                    cardClass: 'bg-neutral-950/95 backdrop-blur-md text-white border-amber-500/50 shadow-2xl shadow-amber-950/50',
+                    headerClass: 'bg-gradient-to-b from-amber-950/70 via-neutral-950 to-neutral-950 pattern-gold',
+                    badgeClass: 'bg-amber-400/20 text-amber-300 border border-amber-400/40',
+                    ageCircleClass: 'bg-gradient-to-br from-amber-300 to-amber-600 text-neutral-950 border-amber-200',
+                    titleClass: 'text-amber-300',
+                    descClass: 'text-neutral-300',
+                    detailsBoxClass: 'bg-neutral-900/90 border-amber-500/30 text-neutral-100',
+                    iconBoxClass: 'bg-amber-400/20 text-amber-300'
+                },
+                balloons_party: {
+                    name: 'בלונים ומסיבה',
+                    pageBgClass: 'page-bg-balloons',
+                    previewBg: 'bg-gradient-to-br from-sky-200 via-amber-50 to-rose-100',
+                    previewDot: 'bg-sky-500',
+                    cardClass: 'bg-white/95 backdrop-blur-md text-slate-800 border-sky-200 shadow-2xl shadow-sky-900/15',
+                    headerClass: 'bg-gradient-to-b from-sky-100/85 via-amber-50/55 to-white pattern-balloons',
+                    badgeClass: 'bg-amber-400/25 text-amber-900 border border-amber-400/50',
+                    ageCircleClass: 'bg-gradient-to-br from-sky-500 to-indigo-600 text-white border-amber-300',
+                    titleClass: 'text-indigo-950',
+                    descClass: 'text-slate-600',
+                    detailsBoxClass: 'bg-sky-50/75 border-sky-200 text-slate-800',
+                    iconBoxClass: 'bg-sky-100 text-sky-600'
+                },
+                pastel_floral: {
+                    name: 'פרחוני פסטל',
+                    pageBgClass: 'page-bg-floral',
+                    previewBg: 'bg-gradient-to-br from-rose-200 via-pink-50 to-amber-50',
+                    previewDot: 'bg-rose-400',
+                    cardClass: 'bg-white/95 backdrop-blur-md text-slate-800 border-rose-200 shadow-2xl shadow-rose-900/15',
+                    headerClass: 'bg-gradient-to-b from-rose-100/90 via-pink-50/70 to-white pattern-floral',
+                    badgeClass: 'bg-rose-500/15 text-rose-700 border border-rose-300/60',
+                    ageCircleClass: 'bg-gradient-to-br from-rose-400 to-pink-500 text-white border-rose-200',
+                    titleClass: 'text-rose-900',
+                    descClass: 'text-slate-600',
+                    detailsBoxClass: 'bg-rose-50/65 border-rose-200/80 text-slate-800',
+                    iconBoxClass: 'bg-rose-100 text-rose-600'
+                },
+                sea_sunset: {
+                    name: 'ים ושקיעה',
+                    pageBgClass: 'page-bg-sunset',
+                    previewBg: 'bg-gradient-to-br from-orange-400 via-rose-500 to-indigo-600',
+                    previewDot: 'bg-orange-200',
+                    cardClass: 'bg-white/95 backdrop-blur-md text-slate-800 border-white/60 shadow-2xl shadow-rose-950/30',
+                    headerClass: 'bg-gradient-to-br from-amber-500 via-rose-500 to-purple-700 text-white pattern-sunset',
+                    badgeClass: 'bg-white/20 text-white border border-white/40',
+                    ageCircleClass: 'bg-white text-rose-600 border-amber-200',
+                    titleClass: 'text-white',
+                    descClass: 'text-orange-50',
+                    detailsBoxClass: 'bg-orange-50/70 border-orange-200 text-slate-800',
+                    iconBoxClass: 'bg-orange-100 text-orange-600'
+                },
+                starry_night: {
+                    name: 'לילה נוצץ כוכבים',
+                    pageBgClass: 'page-bg-stars',
+                    previewBg: 'bg-gradient-to-br from-indigo-950 via-blue-950 to-slate-900',
+                    previewDot: 'bg-sky-300',
+                    cardClass: 'bg-slate-950/95 backdrop-blur-md text-white border-indigo-400/40 shadow-2xl shadow-indigo-950/70',
+                    headerClass: 'bg-gradient-to-b from-indigo-950 via-blue-950/90 to-slate-950 pattern-stars',
+                    badgeClass: 'bg-sky-400/20 text-sky-200 border border-sky-400/40',
+                    ageCircleClass: 'bg-gradient-to-br from-sky-400 to-indigo-500 text-white border-sky-200',
+                    titleClass: 'text-sky-200',
+                    descClass: 'text-slate-300',
+                    detailsBoxClass: 'bg-slate-900/90 border-indigo-500/30 text-slate-100',
+                    iconBoxClass: 'bg-indigo-500/25 text-sky-300'
+                },
+                clean_minimal: {
+                    name: 'מינימליסטי נקי',
+                    pageBgClass: 'page-bg-minimal',
+                    previewBg: 'bg-gradient-to-br from-slate-200 via-white to-slate-300',
+                    previewDot: 'bg-slate-800',
+                    cardClass: 'bg-white/95 backdrop-blur-md text-slate-900 border-slate-200 shadow-2xl shadow-slate-900/15',
+                    headerClass: 'bg-gradient-to-b from-slate-100 to-white pattern-minimal',
+                    badgeClass: 'bg-slate-900 text-white',
+                    ageCircleClass: 'bg-slate-900 text-white border-slate-300',
+                    titleClass: 'text-slate-900',
+                    descClass: 'text-slate-600',
+                    detailsBoxClass: 'bg-slate-50 border-slate-200 text-slate-800',
+                    iconBoxClass: 'bg-slate-200/80 text-slate-800'
+                },
+                warm_rustic: {
+                    name: 'כפרי חם',
+                    pageBgClass: 'page-bg-rustic',
+                    previewBg: 'bg-gradient-to-br from-amber-200 via-stone-100 to-orange-100',
+                    previewDot: 'bg-amber-800',
+                    cardClass: 'bg-stone-50/95 backdrop-blur-md text-stone-900 border-amber-300/70 shadow-2xl shadow-amber-950/15',
+                    headerClass: 'bg-gradient-to-b from-amber-100/80 via-stone-100 to-stone-50 pattern-rustic',
+                    badgeClass: 'bg-amber-800/15 text-amber-900 border border-amber-700/30',
+                    ageCircleClass: 'bg-amber-800 text-amber-50 border-amber-300',
+                    titleClass: 'text-amber-950',
+                    descClass: 'text-stone-700',
+                    detailsBoxClass: 'bg-white border-amber-200/80 text-stone-800',
+                    iconBoxClass: 'bg-amber-100 text-amber-800'
+                },
+                modern_neon: {
+                    name: 'ניאון מודרני',
+                    pageBgClass: 'page-bg-neon',
+                    previewBg: 'bg-gradient-to-br from-zinc-950 via-fuchsia-950 to-cyan-950',
+                    previewDot: 'bg-fuchsia-400',
+                    cardClass: 'bg-zinc-950/95 backdrop-blur-md text-white border-fuchsia-500/50 shadow-2xl shadow-fuchsia-950/60',
+                    headerClass: 'bg-gradient-to-b from-fuchsia-950/60 via-zinc-950 to-zinc-950 pattern-neon',
+                    badgeClass: 'bg-cyan-400/20 text-cyan-300 border border-cyan-400/50',
+                    ageCircleClass: 'bg-gradient-to-br from-fuchsia-500 to-cyan-500 text-white border-cyan-200',
+                    titleClass: 'text-fuchsia-300',
+                    descClass: 'text-zinc-300',
+                    detailsBoxClass: 'bg-zinc-900 border-fuchsia-500/30 text-zinc-100',
+                    iconBoxClass: 'bg-fuchsia-500/20 text-fuchsia-300'
+                },
+                royal_purple: {
+                    name: 'מלכותי סגול',
+                    pageBgClass: 'page-bg-royal',
+                    previewBg: 'bg-gradient-to-br from-purple-900 via-violet-900 to-indigo-950',
+                    previewDot: 'bg-amber-300',
+                    cardClass: 'bg-white/95 backdrop-blur-md text-slate-800 border-purple-300/60 shadow-2xl shadow-purple-950/50',
+                    headerClass: 'bg-gradient-to-br from-purple-900 via-violet-800 to-indigo-900 text-white pattern-royal',
+                    badgeClass: 'bg-amber-300/20 text-amber-200 border border-amber-300/40',
+                    ageCircleClass: 'bg-gradient-to-br from-amber-300 to-amber-500 text-purple-950 border-amber-100',
+                    titleClass: 'text-white',
+                    descClass: 'text-purple-100',
+                    detailsBoxClass: 'bg-purple-50/70 border-purple-200 text-slate-800',
+                    iconBoxClass: 'bg-purple-100 text-purple-700'
+                },
+                fresh_tropical: {
+                    name: 'טרופי רענן',
+                    pageBgClass: 'page-bg-tropical',
+                    previewBg: 'bg-gradient-to-br from-emerald-200 via-teal-50 to-lime-100',
+                    previewDot: 'bg-emerald-600',
+                    cardClass: 'bg-white/95 backdrop-blur-md text-slate-800 border-emerald-200 shadow-2xl shadow-emerald-950/15',
+                    headerClass: 'bg-gradient-to-b from-emerald-100/90 via-teal-50/70 to-white pattern-tropical',
+                    badgeClass: 'bg-emerald-600/15 text-emerald-800 border border-emerald-400/40',
+                    ageCircleClass: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white border-emerald-200',
+                    titleClass: 'text-emerald-950',
+                    descClass: 'text-slate-600',
+                    detailsBoxClass: 'bg-emerald-50/60 border-emerald-200 text-slate-800',
+                    iconBoxClass: 'bg-emerald-100 text-emerald-700'
+                },
+                classic_champagne: {
+                    name: 'קלאסי שמפניה',
+                    pageBgClass: 'page-bg-champagne',
+                    previewBg: 'bg-gradient-to-br from-amber-200 via-orange-50 to-stone-100',
+                    previewDot: 'bg-amber-600',
+                    cardClass: 'bg-amber-50/95 backdrop-blur-md text-stone-800 border-amber-300/70 shadow-2xl shadow-amber-950/15',
+                    headerClass: 'bg-gradient-to-b from-amber-100/70 via-amber-50/60 to-white pattern-champagne',
+                    badgeClass: 'bg-amber-600/15 text-amber-900 border border-amber-400/40',
+                    ageCircleClass: 'bg-gradient-to-br from-amber-500 to-yellow-600 text-white border-amber-200',
+                    titleClass: 'text-stone-900',
+                    descClass: 'text-stone-600',
+                    detailsBoxClass: 'bg-white border-amber-200/80 text-stone-800',
+                    iconBoxClass: 'bg-amber-100 text-amber-700'
+                },
+                colorful_geometric: {
+                    name: 'גיאומטרי צבעוני',
+                    pageBgClass: 'page-bg-geometric',
+                    previewBg: 'bg-gradient-to-br from-pink-200 via-indigo-100 to-amber-100',
+                    previewDot: 'bg-indigo-600',
+                    cardClass: 'bg-white/95 backdrop-blur-md text-slate-800 border-indigo-200 shadow-2xl shadow-indigo-950/15',
+                    headerClass: 'bg-gradient-to-b from-indigo-100/80 via-pink-50/60 to-white pattern-geometric',
+                    badgeClass: 'bg-indigo-600/15 text-indigo-800 border border-indigo-300',
+                    ageCircleClass: 'bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-600 text-white border-amber-200',
+                    titleClass: 'text-indigo-950',
+                    descClass: 'text-slate-600',
+                    detailsBoxClass: 'bg-indigo-50/60 border-indigo-200 text-slate-800',
+                    iconBoxClass: 'bg-indigo-100 text-indigo-700'
+                }
+            };
+
+            let eventsList = [];
+            let activeEventId = '';
+            let eventData = null;
+            let isGuestLockedMode = false;
+            let toastTimer = null;
+
+            function getDefaultFutureDate() {
+                const d = new Date();
+                d.setMonth(d.getMonth() + 1);
+                return d.toISOString().split('T')[0];
+            }
+
+            function createEventModel(overrides) {
+                return Object.assign({
+                    id: 'evt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                    title: 'חוגגים יום הולדת!',
+                    description: 'נשמח מאוד לראותכם משתתפים בשמחתנו וחוגגים איתנו בערב בלתי נשכח.',
+                    date: getDefaultFutureDate(),
+                    time: '20:00',
+                    location: 'אולמי הדר, תל אביב',
+                    mapLink: '',
+                    age: '',
+                    theme: 'gold_black',
+                    guests: []
+                }, overrides || {});
+            }
+
+            function showToast(msg) {
+                const box = document.getElementById('toast-box');
+                const msgEl = document.getElementById('toast-message');
+                msgEl.textContent = msg;
+                box.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    box.classList.add('hidden');
+                }, 2800);
+            }
+
+            // ==================== אתחול מספרים 1-99 דרך DOM ====================
+            function initAgeControls() {
+                const ageSelect = document.getElementById('input-age');
+                ageSelect.textContent = '';
+
+                const emptyOpt = document.createElement('option');
+                emptyOpt.value = '';
+                emptyOpt.textContent = 'ללא מספר';
+                ageSelect.appendChild(emptyOpt);
+
+                for (let i = 1; i <= 99; i++) {
+                    const opt = document.createElement('option');
+                    opt.value = String(i);
+                    opt.textContent = String(i);
+                    ageSelect.appendChild(opt);
+                }
+
+                const pillsContainer = document.getElementById('quick-age-pills');
+                pillsContainer.textContent = '';
+
+                QUICK_AGES.forEach(function (ageNum) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('data-quick-age', String(ageNum));
+                    btn.className = 'quick-age-btn px-2.5 py-1 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 transition cursor-pointer';
+                    btn.textContent = String(ageNum);
+                    btn.addEventListener('click', function () {
+                        ageSelect.value = String(ageNum);
+                        handleFormChange();
+                    });
+                    pillsContainer.appendChild(btn);
+                });
+
+                document.getElementById('btn-age-minus').addEventListener('click', function () {
+                    const current = parseInt(ageSelect.value, 10);
+                    if (isNaN(current)) {
+                        ageSelect.value = '1';
+                    } else if (current > 1) {
+                        ageSelect.value = String(current - 1);
+                    } else {
+                        ageSelect.value = '';
+                    }
+                    handleFormChange();
+                });
+
+                document.getElementById('btn-age-plus').addEventListener('click', function () {
+                    const current = parseInt(ageSelect.value, 10);
+                    if (isNaN(current)) {
+                        ageSelect.value = '1';
+                    } else if (current < 99) {
+                        ageSelect.value = String(current + 1);
+                    }
+                    handleFormChange();
+                });
+            }
+
+            function updateQuickAgePillsUI() {
+                const currentAge = String(eventData.age || '');
+                document.querySelectorAll('.quick-age-btn').forEach(function (btn) {
+                    if (btn.getAttribute('data-quick-age') === currentAge) {
+                        btn.className = 'quick-age-btn px-2.5 py-1 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition cursor-pointer';
+                    } else {
+                        btn.className = 'quick-age-btn px-2.5 py-1 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 transition cursor-pointer';
+                    }
+                });
+            }
+
+            // ==================== אתחול 12 רקעים דרך DOM ====================
+            function initThemeSelector() {
+                const container = document.getElementById('theme-selector');
+                container.textContent = '';
+
+                Object.keys(THEMES).forEach(function (key) {
+                    const t = THEMES[key];
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('data-theme-key', key);
+                    btn.className = 'theme-card-btn group relative flex items-center gap-2.5 p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-right transition cursor-pointer';
+
+                    const previewBox = document.createElement('span');
+                    previewBox.className = 'w-9 h-9 rounded-xl shrink-0 border border-black/15 flex items-center justify-center ' + t.previewBg;
+
+                    const dot = document.createElement('span');
+                    dot.className = 'w-2.5 h-2.5 rounded-full ' + t.previewDot;
+                    previewBox.appendChild(dot);
+
+                    const label = document.createElement('span');
+                    label.className = 'text-xs font-bold text-slate-800 leading-tight';
+                    label.textContent = t.name;
+
+                    btn.appendChild(previewBox);
+                    btn.appendChild(label);
+
+                    btn.addEventListener('click', function () {
+                        eventData.theme = key;
+                        updateThemeCardsUI();
+                        syncAndSaveEvents();
+                        renderInvitationView();
+                    });
+
+                    container.appendChild(btn);
+                });
+            }
+
+            function updateThemeCardsUI() {
+                const activeKey = eventData.theme || 'gold_black';
+                const labelEl = document.getElementById('selected-theme-label');
+                if (labelEl && THEMES[activeKey]) {
+                    labelEl.textContent = THEMES[activeKey].name;
+                }
+
+                document.querySelectorAll('.theme-card-btn').forEach(function (btn) {
+                    const key = btn.getAttribute('data-theme-key');
+                    if (key === activeKey) {
+                        btn.classList.remove('border-slate-200', 'bg-white');
+                        btn.classList.add('border-indigo-600', 'bg-indigo-50/80', 'ring-2', 'ring-indigo-500/20');
+                    } else {
+                        btn.classList.remove('border-indigo-600', 'bg-indigo-50/80', 'ring-2', 'ring-indigo-500/20');
+                        btn.classList.add('border-slate-200', 'bg-white');
+                    }
+                });
+            }
+
+            // ==================== סנכרון טופס ואחסון ====================
+            function populateEditFields() {
+                document.getElementById('input-title').value = eventData.title || '';
+                document.getElementById('input-description').value = eventData.description || '';
+                document.getElementById('input-date').value = eventData.date || '';
+                document.getElementById('input-time').value = eventData.time || '';
+                document.getElementById('input-location').value = eventData.location || '';
+                document.getElementById('input-map-link').value = eventData.mapLink || '';
+                document.getElementById('input-age').value = eventData.age || '';
+                updateQuickAgePillsUI();
+                updateThemeCardsUI();
+            }
+
+            function handleFormChange() {
+                eventData.title = document.getElementById('input-title').value;
+                eventData.description = document.getElementById('input-description').value;
+                eventData.date = document.getElementById('input-date').value;
+                eventData.time = document.getElementById('input-time').value;
+                eventData.location = document.getElementById('input-location').value;
+                eventData.mapLink = document.getElementById('input-map-link').value;
+                eventData.age = document.getElementById('input-age').value;
+
+                updateQuickAgePillsUI();
+                syncAndSaveEvents();
+                renderEventSelector();
+                renderInvitationView();
+            }
+
+            function syncAndSaveEvents() {
+                if (isGuestLockedMode) return;
+                const idx = eventsList.findIndex(function (ev) { return ev.id === eventData.id; });
+                if (idx !== -1) {
+                    eventsList[idx] = eventData;
+                } else {
+                    eventsList.unshift(eventData);
+                }
+                try {
+                    localStorage.setItem(STORAGE_EVENTS_KEY, JSON.stringify(eventsList));
+                    localStorage.setItem(STORAGE_ACTIVE_ID_KEY, activeEventId);
+                } catch (e) {}
+            }
+
+            // ==================== ניהול ריבוי אירועים ====================
+            function renderEventSelector() {
+                const selector = document.getElementById('event-selector');
+                selector.textContent = '';
+
+                eventsList.forEach(function (ev, idx) {
+                    const opt = document.createElement('option');
+                    const title = (ev.title || '').trim() || ('אירוע #' + (idx + 1));
+                    const yesCount = (ev.guests || []).filter(function (g) { return g.status === 'מגיע/ה'; }).length;
+                    opt.value = ev.id;
+                    opt.textContent = title + ' (' + yesCount + ' מגיעים)';
+                    if (ev.id === eventData.id) {
+                        opt.selected = true;
+                    }
+                    selector.appendChild(opt);
+                });
+            }
+
+            function switchActiveEvent(id) {
+                const found = eventsList.find(function (ev) { return ev.id === id; });
+                if (!found) return;
+                activeEventId = found.id;
+                eventData = found;
+                if (!Array.isArray(eventData.guests)) eventData.guests = [];
+                syncAndSaveEvents();
+                document.getElementById('delete-event-confirm-box').classList.add('hidden');
+                document.getElementById('clear-confirm-box').classList.add('hidden');
+                resetRsvpForms();
+                populateEditFields();
+                renderGuestsTable();
+                renderInvitationView();
+                renderEventSelector();
+            }
+
+            function createNewEvent() {
+                const nextNum = eventsList.length + 1;
+                const newEvt = createEventModel({ title: 'אירוע חדש #' + nextNum });
+                eventsList.unshift(newEvt);
+                activeEventId = newEvt.id;
+                eventData = newEvt;
+                syncAndSaveEvents();
+                resetRsvpForms();
+                populateEditFields();
+                renderGuestsTable();
+                renderInvitationView();
+                renderEventSelector();
+                showToast('נוצר אירוע חדש!');
+            }
+
+            function duplicateCurrentEvent() {
+                const copyEvt = createEventModel({
+                    title: ((eventData.title || 'אירוע').trim()) + ' (עותק)',
+                    description: eventData.description,
+                    date: eventData.date,
+                    time: eventData.time,
+                    location: eventData.location,
+                    mapLink: eventData.mapLink,
+                    age: eventData.age,
+                    theme: eventData.theme,
+                    guests: []
+                });
+                eventsList.unshift(copyEvt);
+                activeEventId = copyEvt.id;
+                eventData = copyEvt;
+                syncAndSaveEvents();
+                resetRsvpForms();
+                populateEditFields();
+                renderGuestsTable();
+                renderInvitationView();
+                renderEventSelector();
+                showToast('האירוע שוכפל בהצלחה');
+            }
+
+            // ==================== מעבר בין מצב עריכה למצב צפייה ====================
+            function switchMode(mode) {
+                if (isGuestLockedMode && mode === 'edit') return;
+
+                const editSection = document.getElementById('section-edit');
+                const viewSection = document.getElementById('section-view');
+                const mainTopBar = document.getElementById('main-top-bar');
+                const floatingViewBar = document.getElementById('floating-view-bar');
+
+                if (mode === 'view') {
+                    renderInvitationView();
+                    editSection.classList.add('hidden');
+                    viewSection.classList.remove('hidden');
+                    mainTopBar.classList.add('hidden');
+
+                    if (isGuestLockedMode) {
+                        floatingViewBar.classList.add('hidden');
+                    } else {
+                        floatingViewBar.classList.remove('hidden');
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    viewSection.classList.add('hidden');
+                    editSection.classList.remove('hidden');
+                    floatingViewBar.classList.add('hidden');
+                    mainTopBar.classList.remove('hidden');
+                    renderEventSelector();
+                    renderGuestsTable();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            // ==================== רינדור כרטיס ההזמנה והרקע מסביב ====================
+            function formatHebrewDate(dateStr) {
+                if (!dateStr) return 'תאריך ייקבע בקרוב';
+                const parts = dateStr.split('-').map(Number);
+                if (parts.length !== 3) return dateStr;
+                const d = new Date(parts[0], parts[1] - 1, parts[2]);
+                const days = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'];
+                const dd = String(parts[2]).padStart(2, '0');
+                const mm = String(parts[1]).padStart(2, '0');
+                return days[d.getDay()] + ', ' + dd + '.' + mm + '.' + parts[0];
+            }
+
+            function renderInvitationView() {
+                const t = THEMES[eventData.theme] || THEMES.gold_black;
+
+                // רקע מלא לכל המסך מסביב להזמנה
+                document.body.className = 'min-h-screen flex flex-col justify-between ' + t.pageBgClass;
+
+                document.getElementById('invitation-card').className = 'rounded-3xl shadow-2xl border overflow-hidden transition-all duration-300 ' + t.cardClass;
+                document.getElementById('invitation-header-banner').className = 'relative px-6 sm:px-10 pt-10 pb-9 text-center space-y-4 ' + t.headerClass;
+                document.getElementById('invitation-top-badge').className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold shadow-sm ' + t.badgeClass;
+
+                const titleEl = document.getElementById('view-title');
+                const descEl = document.getElementById('view-description');
+                titleEl.className = 'text-2xl sm:text-4xl font-black tracking-tight leading-snug ' + t.titleClass;
+                descEl.className = 'text-sm sm:text-base leading-relaxed max-w-md mx-auto whitespace-pre-line ' + t.descClass;
+
+                document.getElementById('invitation-details-box').className = 'rounded-2xl border p-4 sm:p-5 space-y-4 ' + t.detailsBoxClass;
+                document.getElementById('icon-box-date').className = 'w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 text-lg ' + t.iconBoxClass;
+                document.getElementById('icon-box-location').className = 'w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 text-lg ' + t.iconBoxClass;
+
+                // מדליון מספר עגול (מספר בלבד 1–99 ללא המילה "גיל")
+                const ageWrapper = document.getElementById('invitation-age-wrapper');
+                const ageCircle = document.getElementById('invitation-age-circle');
+                const ageNumber = document.getElementById('invitation-age-number');
+                const parsedAge = parseInt(eventData.age, 10);
+
+                if (!isNaN(parsedAge) && parsedAge >= 1 && parsedAge <= 99) {
+                    ageWrapper.classList.remove('hidden');
+                    ageWrapper.classList.add('flex');
+                    ageCircle.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 flex items-center justify-center shadow-xl ' + t.ageCircleClass;
+                    ageNumber.textContent = String(parsedAge);
+                } else {
+                    ageWrapper.classList.add('hidden');
+                    ageWrapper.classList.remove('flex');
+                }
+
+                titleEl.textContent = (eventData.title || '').trim() || 'הזמנה לאירוע';
+                const descText = (eventData.description || '').trim();
+                if (descText) {
+                    descEl.textContent = descText;
+                    descEl.classList.remove('hidden');
+                } else {
+                    descEl.classList.add('hidden');
+                }
+
+                const formattedDate = formatHebrewDate(eventData.date);
+                const timeText = (eventData.time || '').trim();
+                document.getElementById('view-datetime').textContent = timeText
+                    ? (formattedDate + ' • בשעה ' + timeText)
+                    : formattedDate;
+
+                document.getElementById('view-location').textContent = (eventData.location || '').trim() || 'המיקום יימסר בהמשך';
+
+                // כפתור ניווט לשם (מוסתר כשאין קישור, מוצג ככפתור מעוצב כשיש קישור)
+                const wazeBtn = document.getElementById('btn-navigate-waze');
+                const rawLink = (eventData.mapLink || '').trim();
+                if (rawLink) {
+                    const safeHref = /^https?:\/\//i.test(rawLink) ? rawLink : ('https://' + rawLink);
+                    wazeBtn.href = safeHref;
+                    wazeBtn.classList.remove('hidden');
+                    wazeBtn.classList.add('inline-flex');
+                } else {
+                    wazeBtn.href = '#';
+                    wazeBtn.classList.add('hidden');
+                    wazeBtn.classList.remove('inline-flex');
+                }
+            }
+
+            // ==================== אישורי הגעה (RSVP) ====================
+            function recordGuest(entry) {
+                if (!Array.isArray(eventData.guests)) eventData.guests = [];
+                eventData.guests.unshift(entry);
+
+                if (isGuestLockedMode) {
+                    try {
+                        const raw = localStorage.getItem(STORAGE_EVENTS_KEY);
+                        if (raw) {
+                            const list = JSON.parse(raw);
+                            const idx = list.findIndex(function (ev) { return ev.id === eventData.id; });
+                            if (idx !== -1) {
+                                if (!Array.isArray(list[idx].guests)) list[idx].guests = [];
+                                list[idx].guests.unshift(entry);
+                                localStorage.setItem(STORAGE_EVENTS_KEY, JSON.stringify(list));
+                            }
+                        }
+                    } catch (e) {}
+                } else {
+                    syncAndSaveEvents();
+                    renderGuestsTable();
+                    renderEventSelector();
+                }
+            }
+
+            function resetRsvpForms() {
+                document.getElementById('rsvp-yes-form').classList.add('hidden');
+                document.getElementById('rsvp-no-form').classList.add('hidden');
+                document.getElementById('rsvp-confirmation-card').classList.add('hidden');
+                document.getElementById('btn-rsvp-yes').classList.remove('ring-4', 'ring-emerald-500/30');
+                document.getElementById('btn-rsvp-no').classList.remove('ring-4', 'ring-slate-400/30');
+            }
+
+            function showConfirmationBox(isYes, title, subtitle) {
+                const card = document.getElementById('rsvp-confirmation-card');
+                const icon = document.getElementById('rsvp-conf-icon');
+                document.getElementById('rsvp-conf-title').textContent = title;
+                document.getElementById('rsvp-conf-subtitle').textContent = subtitle;
+
+                if (isYes) {
+                    card.className = 'rounded-2xl p-5 text-center space-y-2 border bg-emerald-50 border-emerald-200 text-emerald-950 fade-in';
+                    icon.className = 'w-12 h-12 rounded-full mx-auto flex items-center justify-center text-xl font-black bg-emerald-600 text-white';
+                    icon.textContent = '✓';
+                } else {
+                    card.className = 'rounded-2xl p-5 text-center space-y-2 border bg-slate-100 border-slate-300 text-slate-800 fade-in';
+                    icon.className = 'w-12 h-12 rounded-full mx-auto flex items-center justify-center text-xl font-black bg-slate-600 text-white';
+                    icon.textContent = '✕';
+                }
+                card.classList.remove('hidden');
+            }
+
+            function renderGuestsTable() {
+                const tbody = document.getElementById('guests-table-body');
+                const summaryEl = document.getElementById('rsvp-summary-text');
+                const list = Array.isArray(eventData.guests) ? eventData.guests : [];
+
+                const yesCount = list.filter(function (g) { return g.status === 'מגיע/ה'; }).length;
+                const noCount = list.filter(function (g) { return g.status === 'לא מגיע/ה'; }).length;
+                summaryEl.textContent = yesCount + ' מגיעים • ' + noCount + ' לא מגיעים';
+
+                tbody.textContent = '';
+
+                if (list.length === 0) {
+                    const emptyRow = document.createElement('tr');
+                    const emptyCell = document.createElement('td');
+                    emptyCell.colSpan = 5;
+                    emptyCell.className = 'py-8 px-4 text-center text-slate-400 text-sm';
+                    emptyCell.textContent = 'עדיין אין אישורי הגעה לאירוע זה.';
+                    emptyRow.appendChild(emptyCell);
+                    tbody.appendChild(emptyRow);
+                    return;
+                }
+
+                list.forEach(function (g) {
+                    const isYes = g.status === 'מגיע/ה';
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-50 transition';
+
+                    const tdFirst = document.createElement('td');
+                    tdFirst.className = 'py-3 px-4 font-bold text-slate-900';
+                    tdFirst.textContent = g.firstName || '';
+
+                    const tdLast = document.createElement('td');
+                    tdLast.className = 'py-3 px-4 font-medium text-slate-700';
+                    tdLast.textContent = g.lastName || '';
+
+                    const tdPhone = document.createElement('td');
+                    tdPhone.className = 'py-3 px-4 text-slate-600 font-mono text-xs';
+                    tdPhone.dir = 'ltr';
+                    tdPhone.textContent = g.phone || '-';
+
+                    const tdStatus = document.createElement('td');
+                    tdStatus.className = 'py-3 px-4';
+                    const badge = document.createElement('span');
+                    badge.className = 'inline-block px-2.5 py-1 rounded-full text-xs font-bold ' + (isYes
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-slate-100 text-slate-600 border border-slate-200');
+                    badge.textContent = g.status || '';
+                    tdStatus.appendChild(badge);
+
+                    const tdDel = document.createElement('td');
+                    tdDel.className = 'py-3 px-4 text-center';
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 transition cursor-pointer';
+                    delBtn.textContent = 'הסר';
+                    delBtn.addEventListener('click', function () {
+                        eventData.guests = (eventData.guests || []).filter(function (item) { return item.id !== g.id; });
+                        syncAndSaveEvents();
+                        renderGuestsTable();
+                        renderEventSelector();
+                        showToast('הרשומה הוסרה');
+                    });
+                    tdDel.appendChild(delBtn);
+
+                    tr.appendChild(tdFirst);
+                    tr.appendChild(tdLast);
+                    tr.appendChild(tdPhone);
+                    tr.appendChild(tdStatus);
+                    tr.appendChild(tdDel);
+                    tbody.appendChild(tr);
+                });
+            }
+
+            // ==================== שיתוף קישור וייצוא ====================
+            function encodeUtf8Base64(str) {
+                const bytes = new TextEncoder().encode(str);
+                let bin = '';
+                for (let i = 0; i < bytes.length; i++) {
+                    bin += String.fromCharCode(bytes[i]);
+                }
+                return btoa(bin);
+            }
+
+            function decodeUtf8Base64(base64) {
+                const bin = atob(base64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) {
+                    bytes[i] = bin.charCodeAt(i);
+                }
+                return new TextDecoder().decode(bytes);
+            }
+
+            function copyShareLink() {
+                const payload = {
+                    id: eventData.id,
+                    t: eventData.title,
+                    d: eventData.description,
+                    dt: eventData.date,
+                    tm: eventData.time,
+                    l: eventData.location,
+                    w: eventData.mapLink,
+                    a: eventData.age,
+                    th: eventData.theme
+                };
+                const encoded = encodeURIComponent(encodeUtf8Base64(JSON.stringify(payload)));
+                const baseUrl = window.location.href.split('#')[0].split('?')[0];
+                const shareUrl = baseUrl + '?guest=1#invite=' + encoded;
+
+                const temp = document.createElement('textarea');
+                temp.value = shareUrl;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('קישור ההזמנה הועתק! מוכן לשליחה לאורחים');
+                } catch (e) {
+                    showToast('לא ניתן להעתיק אוטומטית');
+                }
+                document.body.removeChild(temp);
+            }
+
+            function exportCsv() {
+                const list = Array.isArray(eventData.guests) ? eventData.guests : [];
+                if (list.length === 0) {
+                    showToast('אין נתונים לייצוא');
+                    return;
+                }
+                const headers = ['שם פרטי', 'שם משפחה', 'טלפון', 'סטטוס'];
+                const rows = list.map(function (g) {
+                    return [g.firstName, g.lastName, g.phone, g.status];
+                });
+                const csv = '\uFEFF' + [headers].concat(rows).map(function (r) {
+                    return r.map(function (c) {
+                        return '"' + String(c || '').replace(/"/g, '""') + '"';
+                    }).join(',');
+                }).join('\n');
+
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'rsvp_list.csv';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('קובץ האקסל הורד בהצלחה');
+            }
+
+            // ==================== חיבור מאזיני האירועים ====================
+            function bindAllEvents() {
+                document.getElementById('btn-mode-edit').addEventListener('click', function () { switchMode('edit'); });
+                document.getElementById('btn-mode-view').addEventListener('click', function () { switchMode('view'); });
+                document.getElementById('btn-bottom-view').addEventListener('click', function () { switchMode('view'); });
+                document.getElementById('btn-back-to-edit').addEventListener('click', function () { switchMode('edit'); });
+
+                document.getElementById('btn-copy-link-top').addEventListener('click', copyShareLink);
+                document.getElementById('btn-copy-link-view').addEventListener('click', copyShareLink);
+
+                document.getElementById('event-selector').addEventListener('change', function (e) {
+                    switchActiveEvent(e.target.value);
+                });
+                document.getElementById('btn-new-event').addEventListener('click', createNewEvent);
+                document.getElementById('btn-duplicate-event').addEventListener('click', duplicateCurrentEvent);
+
+                document.getElementById('btn-delete-event').addEventListener('click', function () {
+                    if (eventsList.length <= 1) {
+                        showToast('חייב להישאר לפחות אירוע אחד פעיל');
+                        return;
+                    }
+                    document.getElementById('delete-event-confirm-box').classList.remove('hidden');
+                });
+                document.getElementById('btn-cancel-delete-event').addEventListener('click', function () {
+                    document.getElementById('delete-event-confirm-box').classList.add('hidden');
+                });
+                document.getElementById('btn-confirm-delete-event').addEventListener('click', function () {
+                    document.getElementById('delete-event-confirm-box').classList.add('hidden');
+                    if (eventsList.length <= 1) return;
+                    eventsList = eventsList.filter(function (ev) { return ev.id !== eventData.id; });
+                    eventData = eventsList[0];
+                    activeEventId = eventData.id;
+                    syncAndSaveEvents();
+                    populateEditFields();
+                    renderGuestsTable();
+                    renderInvitationView();
+                    renderEventSelector();
+                    showToast('האירוע נמחק');
+                });
+
+                ['input-title', 'input-description', 'input-date', 'input-time', 'input-location', 'input-map-link', 'input-age'].forEach(function (id) {
+                    const el = document.getElementById(id);
+                    el.addEventListener('input', handleFormChange);
+                    el.addEventListener('change', handleFormChange);
+                });
+
+                document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+                document.getElementById('btn-clear-guests').addEventListener('click', function () {
+                    if (!eventData.guests || eventData.guests.length === 0) {
+                        showToast('הרשימה כבר ריקה');
+                        return;
+                    }
+                    document.getElementById('clear-confirm-box').classList.remove('hidden');
+                });
+                document.getElementById('btn-cancel-clear-guests').addEventListener('click', function () {
+                    document.getElementById('clear-confirm-box').classList.add('hidden');
+                });
+                document.getElementById('btn-confirm-clear-guests').addEventListener('click', function () {
+                    eventData.guests = [];
+                    syncAndSaveEvents();
+                    renderGuestsTable();
+                    renderEventSelector();
+                    document.getElementById('clear-confirm-box').classList.add('hidden');
+                    showToast('רשימת מאשרי ההגעה נוקתה');
+                });
+
+                document.getElementById('btn-rsvp-yes').addEventListener('click', function () {
+                    document.getElementById('rsvp-confirmation-card').classList.add('hidden');
+                    document.getElementById('rsvp-no-form').classList.add('hidden');
+                    document.getElementById('rsvp-yes-form').classList.remove('hidden');
+                    document.getElementById('btn-rsvp-yes').classList.add('ring-4', 'ring-emerald-500/30');
+                    document.getElementById('btn-rsvp-no').classList.remove('ring-4', 'ring-slate-400/30');
+                    document.getElementById('guest-first-name').focus();
+                });
+
+                document.getElementById('btn-rsvp-no').addEventListener('click', function () {
+                    document.getElementById('rsvp-confirmation-card').classList.add('hidden');
+                    document.getElementById('rsvp-yes-form').classList.add('hidden');
+                    document.getElementById('rsvp-no-form').classList.remove('hidden');
+                    document.getElementById('btn-rsvp-no').classList.add('ring-4', 'ring-slate-400/30');
+                    document.getElementById('btn-rsvp-yes').classList.remove('ring-4', 'ring-emerald-500/30');
+                });
+
+                document.getElementById('rsvp-yes-form').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const firstName = document.getElementById('guest-first-name').value.trim();
+                    const lastName = document.getElementById('guest-last-name').value.trim();
+                    const phone = document.getElementById('guest-phone').value.trim();
+                    if (!firstName || !lastName || !phone) return;
+
+                    recordGuest({
+                        id: Date.now(),
+                        firstName: firstName,
+                        lastName: lastName,
+                        phone: phone,
+                        status: 'מגיע/ה'
+                    });
+
+                    e.target.reset();
+                    e.target.classList.add('hidden');
+                    showConfirmationBox(true, 'תודה ' + firstName + '! אישור ההגעה נקלט', 'מחכים לראותכם ולחגוג איתכם!');
+                });
+
+                document.getElementById('rsvp-no-form').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const firstName = document.getElementById('no-first-name').value.trim() || 'אורח/ת';
+                    const lastName = document.getElementById('no-last-name').value.trim() || '-';
+
+                    recordGuest({
+                        id: Date.now(),
+                        firstName: firstName,
+                        lastName: lastName,
+                        phone: '-',
+                        status: 'לא מגיע/ה'
+                    });
+
+                    e.target.reset();
+                    e.target.classList.add('hidden');
+                    showConfirmationBox(false, 'תודה שעדכנת אותנו!', 'חבל שלא תוכלו להגיע, נתראה בשמחות הבאות.');
+                });
+
+                document.getElementById('btn-reset-rsvp').addEventListener('click', resetRsvpForms);
+            }
+
+            // ==================== הפעלה ראשונית ====================
+            function initApp() {
+                initAgeControls();
+                initThemeSelector();
+                bindAllEvents();
+
+                const urlParams = new URLSearchParams(window.location.search);
+                const hash = window.location.hash || '';
+                const inviteMatch = hash.match(/invite=([^&]+)/);
+
+                if (inviteMatch && inviteMatch[1]) {
+                    try {
+                        const decoded = decodeUtf8Base64(decodeURIComponent(inviteMatch[1]));
+                        const parsed = JSON.parse(decoded);
+                        isGuestLockedMode = urlParams.get('guest') === '1' || true;
+                        eventData = createEventModel({
+                            id: parsed.id || 'shared_evt',
+                            title: parsed.t || 'הזמנה לאירוע',
+                            description: parsed.d || '',
+                            date: parsed.dt || '',
+                            time: parsed.tm || '',
+                            location: parsed.l || '',
+                            mapLink: parsed.w || '',
+                            age: parsed.a || '',
+                            theme: THEMES[parsed.th] ? parsed.th : 'gold_black',
+                            guests: []
+                        });
+                        switchMode('view');
+                        return;
+                    } catch (e) {}
+                }
+
+                try {
+                    const savedRaw = localStorage.getItem(STORAGE_EVENTS_KEY);
+                    const savedActive = localStorage.getItem(STORAGE_ACTIVE_ID_KEY);
+                    if (savedRaw) {
+                        const parsedList = JSON.parse(savedRaw);
+                        if (Array.isArray(parsedList) && parsedList.length > 0) {
+                            eventsList = parsedList.map(createEventModel);
+                            const found = eventsList.find(function (ev) { return ev.id === savedActive; }) || eventsList[0];
+                            eventData = found;
+                            activeEventId = found.id;
+                        }
+                    }
+                } catch (e) {}
+
+                if (eventsList.length === 0) {
+                    const first = createEventModel();
+                    eventsList = [first];
+                    eventData = first;
+                    activeEventId = first.id;
+                    syncAndSaveEvents();
+                }
+
+                renderEventSelector();
+                populateEditFields();
+                renderGuestsTable();
+                renderInvitationView();
+                switchMode('edit');
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
