@@ -101,9 +101,9 @@ npm start
 
 `npm start` builds self-hosted Tailwind CSS into `public/styles.css`, then serves only the `public/` folder (app source under `server.js` / `lib/` is not exposed).
 
-Open `http://127.0.0.1:3000`. Without `GOOGLE_SHEETS_WEBAPP_URL`, RSVPs are kept in an in-memory **sample** store (`GET /api/rsvp/sample`).
+Open `http://127.0.0.1:3000`. Production requires `GOOGLE_SHEETS_WEBAPP_URL`. For local testing without Sheets, set `ALLOW_MOCK_RSVP=1` (there is **no** public endpoint that lists guest PII).
 
-RSVP posts require a short-lived same-origin token (`GET /api/rsvp/token`), are rate-limited, reject cross-origin callers, drop honeypot fills, and sanitize fields before Sheets.
+RSVP posts require a short-lived same-origin token (`GET /api/rsvp/token`), are rate-limited per IP, reject cross-origin callers, drop honeypot fills, and write formula-safe plain-text cells to Sheets.
 
 ## Publish visibility
 

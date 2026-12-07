@@ -5,12 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>הזמנה לאירוע</title>
     <link rel="stylesheet" href="/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
+        /* Self-contained fonts only — no third-party script/CSS CDN */
         body {
-            font-family: 'Heebo', sans-serif;
+            font-family: "Segoe UI", "Helvetica Neue", Arial, "Noto Sans Hebrew", "Arial Hebrew", sans-serif;
             transition: background-color 0.4s ease, background-image 0.4s ease;
         }
 
@@ -1183,11 +1181,14 @@
                 persistGuestLocally(entry);
                 return submitRsvpToServer(entry).then(function (result) {
                     if (!result.ok) {
-                        showToast("האישור נשמר מקומית, אך השמירה ל-Sheets נכשלה");
+                        if (result.status === 429) {
+                            showToast("יותר מדי ניסיונות — נסו שוב בעוד כמה דקות");
+                        } else if (result.status === 503) {
+                            showToast("אחסון RSVP לא מחובר (Google Sheets)");
+                        } else {
+                            showToast("האישור נשמר מקומית, אך השמירה ל-Sheets נכשלה");
+                        }
                         return result;
-                    }
-                    if (result.data && result.data.mode === "mock") {
-                        showToast("נשמר (מצב דוגמה — חברו Google Sheets בפרסום)");
                     }
                     return result;
                 }).catch(function () {
@@ -1345,6 +1346,19 @@
                 document.body.removeChild(temp);
             }
 
+            function csvSafeCell(value) {
+                var v = String(value == null ? '' : value)
+                    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+                    .trim();
+                while (/^[=+\-@\t\r]/.test(v)) {
+                    v = v.slice(1).trim();
+                }
+                if (/^[=+\-@]/.test(v)) {
+                    v = "'" + v;
+                }
+                return '"' + v.replace(/"/g, '""') + '"';
+            }
+
             function exportCsv() {
                 const list = Array.isArray(eventData.guests) ? eventData.guests : [];
                 if (list.length === 0) {
@@ -1356,9 +1370,7 @@
                     return [g.firstName, g.lastName, g.phone, g.status];
                 });
                 const csv = '\uFEFF' + [headers].concat(rows).map(function (r) {
-                    return r.map(function (c) {
-                        return '"' + String(c || '').replace(/"/g, '""') + '"';
-                    }).join(',');
+                    return r.map(csvSafeCell).join(',');
                 }).join('\n');
 
                 const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
