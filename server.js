@@ -140,7 +140,7 @@ app.post("/api/rsvp", async (req, res) => {
     if (!sheetsConfigured() && !allowMockRsvp()) {
       res.status(503).json({
         ok: false,
-        error: "RSVP storage is not connected. Set GOOGLE_SHEETS_WEBAPP_URL.",
+        error: "RSVP storage is not connected. Set SHEETS_WEBAPP_URL.",
       });
       return;
     }
@@ -176,7 +176,7 @@ app.post("/api/rsvp", async (req, res) => {
     if (err && err.code === "STORAGE_UNCONFIGURED") {
       res.status(503).json({
         ok: false,
-        error: "RSVP storage is not connected. Set GOOGLE_SHEETS_WEBAPP_URL.",
+        error: "RSVP storage is not connected. Set SHEETS_WEBAPP_URL.",
       });
       return;
     }

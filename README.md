@@ -14,7 +14,7 @@ Hebrew invitation builder with two modes:
    `https://<your-app>/?guest=1#invite=<base64-payload>`
 
 4. Send that link to guests. Guests see only the invitation + RSVP (no editor chrome).
-5. Guest replies are posted to `/api/rsvp` and appended to your Google Sheet (or a local mock store when the Sheet secret is unset).
+5. Guest replies are posted to `/api/rsvp` and appended to your Google Sheet (or rejected with 503 if storage is not configured).
 
 ## Guest RSVP fields
 
@@ -74,11 +74,11 @@ Copy the web app URL (`https://script.google.com/macros/s/.../exec`).
 
 ### 3. Bind the secret in Cursor Apps
 
-In Grok Build / Cursor Apps secrets for this app, set:
+In Grok Build / Cursor Apps secrets for this app, set a **personal** secret:
 
-- `GOOGLE_SHEETS_WEBAPP_URL` = the Apps Script web app URL
+- `SHEETS_WEBAPP_URL` = the Apps Script web app URL
 
-Do **not** paste the URL into chat. After the secret is saved, republish (or wait for the binding to apply) so production uses the live Sheet.
+**Public apps cannot carry team secrets.** Use a personal secret only. Do **not** paste the URL into chat. Remove any old `GOOGLE_SHEETS_WEBAPP_URL` team binding from this app if it is still attached.
 
 ### Columns written
 
@@ -101,10 +101,10 @@ npm start
 
 `npm start` builds self-hosted Tailwind CSS into `public/styles.css`, then serves only the `public/` folder (app source under `server.js` / `lib/` is not exposed).
 
-Open `http://127.0.0.1:3000`. Production requires `GOOGLE_SHEETS_WEBAPP_URL`. For local testing without Sheets, set `ALLOW_MOCK_RSVP=1` (there is **no** public endpoint that lists guest PII).
+Open `http://127.0.0.1:3000`. Production requires `SHEETS_WEBAPP_URL`. For local testing without Sheets, set `ALLOW_MOCK_RSVP=1` (there is **no** public endpoint that lists guest PII).
 
-RSVP posts require a short-lived same-origin token (`GET /api/rsvp/token`), are rate-limited per IP, reject cross-origin callers, drop honeypot fills, and write formula-safe plain-text cells to Sheets.
+RSVP posts require a short-lived same-origin token (`GET /api/rsvp/token`), are rate-limited per TCP peer, reject cross-origin callers, drop honeypot fills, and write formula-safe plain-text cells to Sheets.
 
 ## Publish visibility
 
-Guests must open the app **without** Cursor/Grok login. In Grok Build Apps → **event-invitation** → Access / Publish Settings, set **Public**.
+Guests must open the app **without** Cursor/Grok login. In Grok Build Apps → **event-invitation** → Access / Publish Settings, set **Public** (after a personal Sheets secret is bound).
