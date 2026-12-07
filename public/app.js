@@ -841,6 +841,15 @@
                 document.getElementById('btn-back-to-edit').addEventListener('click', function () { switchMode('edit'); });
 
                 document.getElementById('btn-copy-link-top').addEventListener('click', copyShareLink);
+                const logoutBtn = document.getElementById('btn-logout');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', function () {
+                        fetch('/api/logout', { method: 'POST', credentials: 'same-origin' })
+                            .finally(function () {
+                                window.location.href = '/login.html';
+                            });
+                    });
+                }
                 document.getElementById('btn-copy-link-view').addEventListener('click', copyShareLink);
 
                 document.getElementById('event-selector').addEventListener('change', function (e) {

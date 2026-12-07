@@ -37,6 +37,15 @@ npm start
 
 Open `http://127.0.0.1:3000`.
 
+## Host login (editor)
+
+Creating/editing invitations requires a simple username + password:
+
+- `EDITOR_USERNAME` (personal secret, default `host` if unset)
+- `EDITOR_PASSWORD` (personal secret; locally defaults to `changeme` if unset)
+
+Guest invite links (`/?guest=1#invite=...`) stay **public** and do not need login. RSVP APIs are public. Opening `/` without `guest=1` redirects to `/login.html`.
+
 ## Publish visibility
 
-For guests without Cursor login, set the app to **Public** in Access / Publish Settings. This setup does not need a team spreadsheet secret.
+Keep the Grok Build app **Public** so guest links work without Cursor login. Host editing is gated by the app password above (use a **personal** secret — public apps cannot use team secrets).
