@@ -342,6 +342,7 @@
                     <div>
                         <h2 class="text-lg font-extrabold text-slate-900">רשימת מאשרי הגעה</h2>
                         <p id="rsvp-summary-text" class="text-xs text-slate-500 mt-0.5">0 מגיעים • 0 לא מגיעים</p>
+                        <p class="text-[11px] text-slate-400 mt-1 leading-relaxed max-w-md">אישורי הגעה מאורחים (דרך קישור האורח) נשמרים ב-Google Sheets. הטבלה כאן מציגה רק אישורים שנעשו במכשיר זה.</p>
                     </div>
 
                     <div class="flex items-center gap-2">
@@ -1108,7 +1109,7 @@
             }
 
             // ==================== אישורי הגעה (RSVP) ====================
-            function recordGuest(entry) {
+            function persistGuestLocally(entry) {
                 if (!Array.isArray(eventData.guests)) eventData.guests = [];
                 eventData.guests.unshift(entry);
 
@@ -1130,6 +1131,44 @@
                     renderGuestsTable();
                     renderEventSelector();
                 }
+            }
+
+            function submitRsvpToServer(entry) {
+                return fetch("/api/rsvp", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        eventId: eventData.id || "",
+                        eventTitle: eventData.title || "",
+                        firstName: entry.firstName || "",
+                        lastName: entry.lastName || "",
+                        phone: entry.phone || "-",
+                        status: entry.status || ""
+                    })
+                }).then(function (res) {
+                    return res.json().then(function (data) {
+                        return { ok: res.ok && data && data.ok, data: data, status: res.status };
+                    }).catch(function () {
+                        return { ok: false, data: null, status: res.status };
+                    });
+                });
+            }
+
+            function recordGuest(entry) {
+                persistGuestLocally(entry);
+                return submitRsvpToServer(entry).then(function (result) {
+                    if (!result.ok) {
+                        showToast("האישור נשמר מקומית, אך השמירה ל-Sheets נכשלה");
+                        return result;
+                    }
+                    if (result.data && result.data.mode === "mock") {
+                        showToast("נשמר (מצב דוגמה — חברו Google Sheets בפרסום)");
+                    }
+                    return result;
+                }).catch(function () {
+                    showToast("האישור נשמר מקומית, אך אין חיבור לשרת");
+                    return { ok: false };
+                });
             }
 
             function resetRsvpForms() {
@@ -1399,17 +1438,21 @@
                     const phone = document.getElementById('guest-phone').value.trim();
                     if (!firstName || !lastName || !phone) return;
 
+                    const submitBtn = e.target.querySelector('button[type="submit"]');
+                    if (submitBtn) submitBtn.disabled = true;
+
                     recordGuest({
                         id: Date.now(),
                         firstName: firstName,
                         lastName: lastName,
                         phone: phone,
                         status: 'מגיע/ה'
+                    }).finally(function () {
+                        if (submitBtn) submitBtn.disabled = false;
+                        e.target.reset();
+                        e.target.classList.add('hidden');
+                        showConfirmationBox(true, 'תודה ' + firstName + '! אישור ההגעה נקלט', 'מחכים לראותכם ולחגוג איתכם!');
                     });
-
-                    e.target.reset();
-                    e.target.classList.add('hidden');
-                    showConfirmationBox(true, 'תודה ' + firstName + '! אישור ההגעה נקלט', 'מחכים לראותכם ולחגוג איתכם!');
                 });
 
                 document.getElementById('rsvp-no-form').addEventListener('submit', function (e) {
@@ -1417,17 +1460,21 @@
                     const firstName = document.getElementById('no-first-name').value.trim() || 'אורח/ת';
                     const lastName = document.getElementById('no-last-name').value.trim() || '-';
 
+                    const submitBtn = e.target.querySelector('button[type="submit"]');
+                    if (submitBtn) submitBtn.disabled = true;
+
                     recordGuest({
                         id: Date.now(),
                         firstName: firstName,
                         lastName: lastName,
                         phone: '-',
                         status: 'לא מגיע/ה'
+                    }).finally(function () {
+                        if (submitBtn) submitBtn.disabled = false;
+                        e.target.reset();
+                        e.target.classList.add('hidden');
+                        showConfirmationBox(false, 'תודה שעדכנת אותנו!', 'חבל שלא תוכלו להגיע, נתראה בשמחות הבאות.');
                     });
-
-                    e.target.reset();
-                    e.target.classList.add('hidden');
-                    showConfirmationBox(false, 'תודה שעדכנת אותנו!', 'חבל שלא תוכלו להגיע, נתראה בשמחות הבאות.');
                 });
 
                 document.getElementById('btn-reset-rsvp').addEventListener('click', resetRsvpForms);
@@ -1443,11 +1490,18 @@
                 const hash = window.location.hash || '';
                 const inviteMatch = hash.match(/invite=([^&]+)/);
 
-                if (inviteMatch && inviteMatch[1]) {
+                // Guest / published mode: ?guest=1 or #invite=... (shareable finished invite)
+                const wantsGuest =
+                    urlParams.get('guest') === '1' ||
+                    urlParams.get('mode') === 'guest' ||
+                    Boolean(inviteMatch && inviteMatch[1]);
+
+                if (wantsGuest && inviteMatch && inviteMatch[1]) {
                     try {
                         const decoded = decodeUtf8Base64(decodeURIComponent(inviteMatch[1]));
                         const parsed = JSON.parse(decoded);
-                        isGuestLockedMode = urlParams.get('guest') === '1' || true;
+                        isGuestLockedMode = true;
+                        document.title = ((parsed.t || 'הזמנה לאירוע').trim()) + ' | הזמנה';
                         eventData = createEventModel({
                             id: parsed.id || 'shared_evt',
                             title: parsed.t || 'הזמנה לאירוע',
@@ -1462,7 +1516,12 @@
                         });
                         switchMode('view');
                         return;
-                    } catch (e) {}
+                    } catch (e) {
+                        showToast('קישור ההזמנה פגום או לא תקין');
+                    }
+                } else if (wantsGuest) {
+                    // guest flag without payload — still lock UI if host left a draft in localStorage
+                    isGuestLockedMode = true;
                 }
 
                 try {
@@ -1491,7 +1550,7 @@
                 populateEditFields();
                 renderGuestsTable();
                 renderInvitationView();
-                switchMode('edit');
+                switchMode(isGuestLockedMode ? 'view' : 'edit');
             }
 
             if (document.readyState === 'loading') {

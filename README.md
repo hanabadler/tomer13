@@ -1,1 +1,106 @@
-# tomer13
+# Event invitation + RSVP (Google Sheets)
+
+Hebrew invitation builder with two modes:
+
+1. **Host (editor)** — edit the invitation, preview it, manage local RSVP rows, copy a guest link.
+2. **Guest (published)** — open the finished invite from a shareable URL and reply attending / not attending.
+
+## Host flow
+
+1. Open the app root URL (editor).
+2. Fill title, description, date, time, place, theme.
+3. Click **העתק קישור הזמנה** (top bar or view mode). That copies a guest URL shaped like:
+
+   `https://<your-app>/?guest=1#invite=<base64-payload>`
+
+4. Send that link to guests. Guests see only the invitation + RSVP (no editor chrome).
+5. Guest replies are posted to `/api/rsvp` and appended to your Google Sheet (or a local mock store when the Sheet secret is unset).
+
+## Guest RSVP fields
+
+- **Attending:** first name, last name, phone  
+- **Not attending:** first name, last name (optional; defaults applied)
+
+## Connect Google Sheets (one-time)
+
+Preferred path: **Apps Script web app** (no service-account JSON in the app).
+
+### 1. Create a Sheet
+
+Create a spreadsheet with a header row:
+
+| A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|
+| Timestamp | Event ID | Event Title | First Name | Last Name | Phone | Status |
+
+### 2. Apps Script
+
+In the Sheet: **Extensions → Apps Script**. Paste:
+
+```javascript
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = {};
+  try {
+    data = JSON.parse(e.postData.contents || "{}");
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: "bad_json" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  sheet.appendRow([
+    data.timestamp || new Date().toISOString(),
+    data.eventId || "",
+    data.eventTitle || "",
+    data.firstName || "",
+    data.lastName || "",
+    data.phone || "",
+    data.status || ""
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+Deploy: **Deploy → New deployment → Web app**
+
+- Execute as: **Me**
+- Who has access: **Anyone**
+
+Copy the web app URL (`https://script.google.com/macros/s/.../exec`).
+
+### 3. Bind the secret in Cursor Apps
+
+In Grok Build / Cursor Apps secrets for this app, set:
+
+- `GOOGLE_SHEETS_WEBAPP_URL` = the Apps Script web app URL
+
+Do **not** paste the URL into chat. After the secret is saved, republish (or wait for the binding to apply) so production uses the live Sheet.
+
+### Columns written
+
+Each RSVP POST writes one row:
+
+1. `timestamp` (ISO)
+2. `eventId`
+3. `eventTitle`
+4. `firstName`
+5. `lastName`
+6. `phone`
+7. `status` (`מגיע/ה` or `לא מגיע/ה`)
+
+## Local development
+
+```bash
+npm install
+npm start
+```
+
+Open `http://127.0.0.1:3000`. Without `GOOGLE_SHEETS_WEBAPP_URL`, RSVPs are kept in an in-memory **sample** store (`GET /api/rsvp/sample`).
+
+## Publish visibility
+
+Guests must open the app **without** Cursor/Grok login. When publishing, set visibility to **Public**.
