@@ -17,12 +17,13 @@ const publicDir = path.join(__dirname, "public");
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
-/** Public RSVP: max 8 submits / 10 minutes per IP */
+/** Public RSVP: max 8 submits / 10 minutes per client key */
 const rsvpLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 8 });
-/** Token minting: max 30 / 10 minutes per IP */
+/** Token minting: max 30 / 10 minutes per client key */
 const tokenLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 30 });
 
 app.disable("x-powered-by");
+// Do not enable trust proxy / left-most XFF — visitors can spoof that header.
 app.use(express.json({ limit: "12kb" }));
 
 app.use((req, res, next) => {
@@ -34,8 +35,8 @@ app.use((req, res, next) => {
     "Content-Security-Policy",
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'",
-      "style-src 'self' 'unsafe-inline'",
+      "script-src 'self'",
+      "style-src 'self'",
       "font-src 'self' data:",
       "img-src 'self' data:",
       "connect-src 'self'",
@@ -47,19 +48,22 @@ app.use((req, res, next) => {
   next();
 });
 
+/**
+ * Rate-limit identity from the TCP peer only.
+ * Do not read X-Forwarded-For / X-Real-IP — browsers can set those and bypass buckets.
+ */
 function clientKey(req) {
-  const xf = req.headers["x-forwarded-for"];
-  if (typeof xf === "string" && xf.trim()) return xf.split(",")[0].trim();
-  return req.socket.remoteAddress || "unknown";
+  return String(req.socket.remoteAddress || "unknown").slice(0, 64);
 }
 
+/** Compare Origin/Referer to the connection Host header only (not X-Forwarded-Host). */
 function isSameOrigin(req) {
-  const host = req.headers["x-forwarded-host"] || req.headers.host || "";
-  const origin = req.headers.origin || "";
-  const referer = req.headers.referer || "";
+  const host = req.headers.host || "";
   if (!host) return false;
 
   const allowed = new Set([`https://${host}`, `http://${host}`]);
+  const origin = req.headers.origin || "";
+  const referer = req.headers.referer || "";
 
   if (origin) {
     try {
@@ -107,12 +111,9 @@ app.get("/api/rsvp/token", (req, res) => {
   res.json({ ok: true, token: issued.token, expiresInSec: issued.expiresInSec });
 });
 
-// Intentionally no GET that lists guests / sample RSVP rows (PII leak).
-
 app.post("/api/rsvp", async (req, res) => {
   try {
-    const ip = clientKey(req);
-    const limit = rsvpLimiter(`rsvp:${ip}`);
+    const limit = rsvpLimiter(`rsvp:${clientKey(req)}`);
     applyRateHeaders(res, limit);
     if (!limit.allowed) {
       res.status(429).json({ ok: false, error: "Too many RSVP attempts. Try again later." });
@@ -195,7 +196,7 @@ app.use(
     setHeaders(res, filePath) {
       if (filePath.endsWith(".html")) {
         res.setHeader("Cache-Control", "no-cache");
-      } else if (filePath.endsWith(".css")) {
+      } else if (filePath.endsWith(".css") || filePath.endsWith(".js")) {
         res.setHeader("Cache-Control", "public, max-age=3600");
       }
     },
