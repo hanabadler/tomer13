@@ -39,13 +39,16 @@ Open `http://127.0.0.1:3000`.
 
 ## Host login (editor)
 
-Creating/editing invitations requires a simple username + password:
+Creating/editing invitations requires env-backed credentials (fail closed — no hardcoded defaults):
 
-- `EDITOR_USERNAME` (personal secret, default `host` if unset)
-- `EDITOR_PASSWORD` (personal secret; locally defaults to `changeme` if unset)
+- `EDITOR_USERNAME` (personal secret) — used once to seed the host user into Postgres when the `host_users` table is empty
+- `EDITOR_PASSWORD` (personal secret) — hashed (scrypt) and stored in Postgres; not compared from env on every login
+- `SESSION_SECRET` (personal secret, min 16 characters) — HMAC key for the `host_session` cookie; required at runtime
+
+If `SESSION_SECRET` is missing or there is no host user row, login returns 503 and the editor stays locked.
 
 Guest invite links (`/?guest=1#invite=...`) stay **public** and do not need login. RSVP APIs are public. Opening `/` without `guest=1` redirects to `/login.html`.
 
 ## Publish visibility
 
-Keep the Grok Build app **Public** so guest links work without Cursor login. Host editing is gated by the app password above (use a **personal** secret — public apps cannot use team secrets).
+Keep the Grok Build app **Public** so guest links work without Cursor login. Host editing is gated by the app password above (use **personal** secrets — public apps cannot use team secrets).
