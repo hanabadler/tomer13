@@ -633,10 +633,8 @@
                     if (!result.ok) {
                         if (result.status === 429) {
                             showToast("יותר מדי ניסיונות — נסו שוב בעוד כמה דקות");
-                        } else if (result.status === 503) {
-                            showToast("אחסון RSVP לא מחובר (Google Sheets)");
                         } else {
-                            showToast("האישור נשמר מקומית, אך השמירה ל-Sheets נכשלה");
+                            showToast("האישור נשמר מקומית, אך השמירה לשרת נכשלה");
                         }
                         return result;
                     }
