@@ -4,13 +4,19 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/styles.css --minify",
+    "build": "npm run build:css",
+    "prestart": "npm run build:css",
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "npm run build:css && node server.js"
   },
   "dependencies": {
     "express": "^5.1.0"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }

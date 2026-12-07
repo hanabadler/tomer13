@@ -99,8 +99,12 @@ npm install
 npm start
 ```
 
+`npm start` builds self-hosted Tailwind CSS into `public/styles.css`, then serves only the `public/` folder (app source under `server.js` / `lib/` is not exposed).
+
 Open `http://127.0.0.1:3000`. Without `GOOGLE_SHEETS_WEBAPP_URL`, RSVPs are kept in an in-memory **sample** store (`GET /api/rsvp/sample`).
+
+RSVP posts require a short-lived same-origin token (`GET /api/rsvp/token`), are rate-limited, reject cross-origin callers, drop honeypot fills, and sanitize fields before Sheets.
 
 ## Publish visibility
 
-Guests must open the app **without** Cursor/Grok login. When publishing, set visibility to **Public**.
+Guests must open the app **without** Cursor/Grok login. In Grok Build Apps → **event-invitation** → Access / Publish Settings, set **Public**.
