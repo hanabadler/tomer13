@@ -1,0 +1,138 @@
+/* Self-contained fonts only — no third-party script/CSS CDN */
+        body {
+            font-family: "Segoe UI", "Helvetica Neue", Arial, "Noto Sans Hebrew", "Arial Hebrew", sans-serif;
+            transition: background-color 0.4s ease, background-image 0.4s ease;
+        }
+
+        /* דוגמאות רקע פנימיות לראש כרטיס ההזמנה */
+        .pattern-gold {
+            background-image: radial-gradient(rgba(251, 191, 36, 0.35) 1.5px, transparent 1.5px),
+                              radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+        .pattern-floral {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f43f5e' fill-opacity='0.14'%3E%3Ccircle cx='30' cy='20' r='5'/%3E%3Ccircle cx='39' cy='27' r='5'/%3E%3Ccircle cx='36' cy='38' r='5'/%3E%3Ccircle cx='24' cy='38' r='5'/%3E%3Ccircle cx='21' cy='27' r='5'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23fbbf24' fill-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .pattern-balloons {
+            background-image: url("data:image/svg+xml,%3Csvg width='90' height='90' viewBox='0 0 90 90' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill-opacity='0.24'%3E%3Cellipse cx='22' cy='24' rx='9' ry='11' fill='%23ef4444'/%3E%3Cpath d='M22 35 Q20 43 23 50' stroke='%23ef4444' stroke-opacity='0.35' fill='none' stroke-width='1.3'/%3E%3Cellipse cx='65' cy='32' rx='8' ry='10' fill='%233b82f6'/%3E%3Cpath d='M65 42 Q67 50 64 57' stroke='%233b82f6' stroke-opacity='0.35' fill='none' stroke-width='1.3'/%3E%3Cellipse cx='44' cy='66' rx='8.5' ry='10.5' fill='%23f59e0b'/%3E%3Cpath d='M44 76.5 Q42 83 45 88' stroke='%23f59e0b' stroke-opacity='0.35' fill='none' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .pattern-sunset {
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='40' viewBox='0 0 80 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 Q20 10 40 20 T80 20' fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1.5'/%3E%3Cpath d='M0 30 Q20 20 40 30 T80 30' fill='none' stroke='%23ffffff' stroke-opacity='0.18' stroke-width='1.5'/%3E%3C/svg%3E");
+        }
+        .pattern-stars {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.5px, transparent 1.5px),
+                              radial-gradient(rgba(125, 211, 252, 0.4) 1px, transparent 1px);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
+        }
+        .pattern-minimal {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+        .pattern-rustic {
+            background-image: url("data:image/svg+xml,%3Csvg width='44' height='44' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22 8 C26 14 26 20 22 26 C18 20 18 14 22 8 Z' fill='%2392400e' fill-opacity='0.12'/%3E%3Ccircle cx='22' cy='33' r='2' fill='%2392400e' fill-opacity='0.15'/%3E%3C/svg%3E");
+        }
+        .pattern-neon {
+            background-image: linear-gradient(to right, rgba(217, 70, 239, 0.22) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(6, 182, 212, 0.22) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .pattern-royal {
+            background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='24' cy='24' r='10' fill='none' stroke='%23fbbf24' stroke-opacity='0.24' stroke-width='1.3'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23fbbf24' fill-opacity='0.3'/%3E%3C/svg%3E");
+        }
+        .pattern-tropical {
+            background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 48 Q16 20 44 16 Q36 44 16 48 Z' fill='%2310b981' fill-opacity='0.15'/%3E%3Ccircle cx='48' cy='48' r='4' fill='%23f59e0b' fill-opacity='0.2'/%3E%3C/svg%3E");
+        }
+        .pattern-champagne {
+            background-image: url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='22' r='3' fill='none' stroke='%23d97706' stroke-opacity='0.25' stroke-width='1.2'/%3E%3Ccircle cx='50' cy='18' r='2' fill='%23d97706' fill-opacity='0.22'/%3E%3Ccircle cx='38' cy='48' r='4' fill='none' stroke='%23d97706' stroke-opacity='0.2' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='54' r='1.8' fill='%23d97706' fill-opacity='0.25'/%3E%3C/svg%3E");
+        }
+        .pattern-geometric {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='15,8 23,22 7,22' fill='%23ec4899' fill-opacity='0.16'/%3E%3Crect x='38' y='12' width='10' height='10' rx='2' transform='rotate(20 43 17)' fill='%233b82f6' fill-opacity='0.16'/%3E%3Ccircle cx='30' cy='44' r='5' fill='%23f59e0b' fill-opacity='0.18'/%3E%3C/svg%3E");
+        }
+
+        /* 12 רקעים מלאים שמקיפים את כל המסך מסביב להזמנה */
+        .page-bg-gold {
+            background-color: #09090b;
+            background-image: radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.28), transparent 45%),
+                              radial-gradient(circle at 80% 85%, rgba(217, 119, 6, 0.24), transparent 50%),
+                              radial-gradient(rgba(251, 191, 36, 0.45) 1.5px, transparent 1.5px),
+                              radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 34px 34px, 17px 17px;
+        }
+        .page-bg-floral {
+            background-color: #ffe4e6;
+            background-image: radial-gradient(circle at 15% 20%, rgba(244, 63, 94, 0.2), transparent 45%),
+                              radial-gradient(circle at 85% 80%, rgba(251, 191, 36, 0.22), transparent 45%),
+                              url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f43f5e' fill-opacity='0.22'%3E%3Ccircle cx='30' cy='20' r='5'/%3E%3Ccircle cx='39' cy='27' r='5'/%3E%3Ccircle cx='36' cy='38' r='5'/%3E%3Ccircle cx='24' cy='38' r='5'/%3E%3Ccircle cx='21' cy='27' r='5'/%3E%3Ccircle cx='30' cy='30' r='3.2' fill='%23f59e0b' fill-opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .page-bg-balloons {
+            background-color: #bae6fd;
+            background-image: radial-gradient(circle at 80% 15%, rgba(244, 63, 94, 0.18), transparent 40%),
+                              radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.2), transparent 45%),
+                              url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 90 90' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill-opacity='0.34'%3E%3Cellipse cx='22' cy='24' rx='9' ry='11' fill='%23ef4444'/%3E%3Cpath d='M22 35 Q20 43 23 50' stroke='%23ef4444' stroke-opacity='0.45' fill='none' stroke-width='1.5'/%3E%3Cellipse cx='65' cy='32' rx='8' ry='10' fill='%232563eb'/%3E%3Cpath d='M65 42 Q67 50 64 57' stroke='%232563eb' stroke-opacity='0.45' fill='none' stroke-width='1.5'/%3E%3Cellipse cx='44' cy='66' rx='8.5' ry='10.5' fill='%23f59e0b'/%3E%3Cpath d='M44 76.5 Q42 83 45 88' stroke='%23f59e0b' stroke-opacity='0.45' fill='none' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .page-bg-sunset {
+            background-color: #fb7185;
+            background-image: linear-gradient(135deg, #f59e0b 0%, #f43f5e 52%, #4f46e5 100%),
+                              url("data:image/svg+xml,%3Csvg width='90' height='45' viewBox='0 0 80 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 Q20 10 40 20 T80 20' fill='none' stroke='%23ffffff' stroke-opacity='0.32' stroke-width='1.6'/%3E%3Cpath d='M0 30 Q20 20 40 30 T80 30' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='1.6'/%3E%3C/svg%3E");
+            background-blend-mode: overlay, normal;
+        }
+        .page-bg-stars {
+            background-color: #020617;
+            background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.28), transparent 55%),
+                              radial-gradient(circle at 85% 90%, rgba(99, 102, 241, 0.3), transparent 50%),
+                              radial-gradient(rgba(255, 255, 255, 0.75) 1.5px, transparent 1.5px),
+                              radial-gradient(rgba(125, 211, 252, 0.55) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 15px 15px;
+        }
+        .page-bg-minimal {
+            background-color: #cbd5e1;
+            background-image: radial-gradient(circle at 50% 20%, #f8fafc, #cbd5e1 80%),
+                              radial-gradient(rgba(71, 85, 105, 0.3) 1.2px, transparent 1.2px);
+            background-size: 100% 100%, 22px 22px;
+        }
+        .page-bg-rustic {
+            background-color: #ede0d4;
+            background-image: radial-gradient(circle at 20% 20%, rgba(217, 119, 6, 0.16), transparent 50%),
+                              url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22 8 C26 14 26 20 22 26 C18 20 18 14 22 8 Z' fill='%2392400e' fill-opacity='0.18'/%3E%3Ccircle cx='22' cy='33' r='2.2' fill='%2392400e' fill-opacity='0.2'/%3E%3C/svg%3E");
+        }
+        .page-bg-neon {
+            background-color: #09090b;
+            background-image: radial-gradient(circle at 15% 20%, rgba(217, 70, 239, 0.32), transparent 45%),
+                              radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.32), transparent 45%),
+                              linear-gradient(to right, rgba(217, 70, 239, 0.25) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(6, 182, 212, 0.25) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        }
+        .page-bg-royal {
+            background-color: #2e1065;
+            background-image: radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.48), transparent 55%),
+                              radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.25), transparent 45%),
+                              url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='24' cy='24' r='10' fill='none' stroke='%23fbbf24' stroke-opacity='0.32' stroke-width='1.5'/%3E%3Ccircle cx='24' cy='24' r='2.4' fill='%23fbbf24' fill-opacity='0.38'/%3E%3C/svg%3E");
+        }
+        .page-bg-tropical {
+            background-color: #a7f3d0;
+            background-image: radial-gradient(circle at 15% 15%, rgba(5, 150, 105, 0.24), transparent 45%),
+                              radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.18), transparent 45%),
+                              url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 48 Q16 20 44 16 Q36 44 16 48 Z' fill='%23059669' fill-opacity='0.22'/%3E%3Ccircle cx='48' cy='48' r='4.5' fill='%23f59e0b' fill-opacity='0.28'/%3E%3C/svg%3E");
+        }
+        .page-bg-champagne {
+            background-color: #fde68a;
+            background-image: radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.75), transparent 55%),
+                              url("data:image/svg+xml,%3Csvg width='76' height='76' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='22' r='3.2' fill='none' stroke='%23d97706' stroke-opacity='0.34' stroke-width='1.4'/%3E%3Ccircle cx='50' cy='18' r='2.2' fill='%23d97706' fill-opacity='0.3'/%3E%3Ccircle cx='38' cy='48' r='4.2' fill='none' stroke='%23d97706' stroke-opacity='0.28' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='54' r='2' fill='%23d97706' fill-opacity='0.32'/%3E%3C/svg%3E");
+        }
+        .page-bg-geometric {
+            background-color: #ddd6fe;
+            background-image: radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.22), transparent 45%),
+                              radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.22), transparent 45%),
+                              url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='15,8 23,22 7,22' fill='%23ec4899' fill-opacity='0.26'/%3E%3Crect x='38' y='12' width='10' height='10' rx='2' transform='rotate(20 43 17)' fill='%233b82f6' fill-opacity='0.26'/%3E%3Ccircle cx='30' cy='44' r='5' fill='%23f59e0b' fill-opacity='0.28'/%3E%3C/svg%3E");
+        }
+
+        .fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
