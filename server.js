@@ -1,7 +1,7 @@
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { appendRsvp, sheetsConfigured, sheetsMode, allowMockRsvp } from "./lib/sheets.js";
+import { appendRsvp, rsvpCountsForEvent, rsvpStorageMode } from "./lib/rsvpStore.js";
 import { createRateLimiter } from "./lib/rateLimit.js";
 import { issueRsvpToken, consumeRsvpToken } from "./lib/rsvpTokens.js";
 import {
@@ -17,13 +17,10 @@ const publicDir = path.join(__dirname, "public");
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
-/** Public RSVP: max 8 submits / 10 minutes per client key */
 const rsvpLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 8 });
-/** Token minting: max 30 / 10 minutes per client key */
 const tokenLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 30 });
 
 app.disable("x-powered-by");
-// Do not enable trust proxy / left-most XFF — visitors can spoof that header.
 app.use(express.json({ limit: "12kb" }));
 
 app.use((req, res, next) => {
@@ -48,15 +45,10 @@ app.use((req, res, next) => {
   next();
 });
 
-/**
- * Rate-limit identity from the TCP peer only.
- * Do not read X-Forwarded-For / X-Real-IP — browsers can set those and bypass buckets.
- */
 function clientKey(req) {
   return String(req.socket.remoteAddress || "unknown").slice(0, 64);
 }
 
-/** Compare Origin/Referer to the connection Host header only (not X-Forwarded-Host). */
 function isSameOrigin(req) {
   const host = req.headers.host || "";
   if (!host) return false;
@@ -94,10 +86,7 @@ function applyRateHeaders(res, limit) {
 }
 
 app.get("/api/health", (_req, res) => {
-  res.json({
-    ok: true,
-    storage: sheetsConfigured() ? "sheets" : allowMockRsvp() ? "mock" : "unconfigured",
-  });
+  res.json({ ok: true, storage: rsvpStorageMode() });
 });
 
 app.get("/api/rsvp/token", (req, res) => {
@@ -109,6 +98,18 @@ app.get("/api/rsvp/token", (req, res) => {
   }
   const issued = issueRsvpToken();
   res.json({ ok: true, token: issued.token, expiresInSec: issued.expiresInSec });
+});
+
+/** Counts only — no guest names/phones. */
+app.get("/api/rsvp/counts", async (req, res) => {
+  try {
+    const eventId = sanitizeEventId(req.query.eventId, 120);
+    const counts = await rsvpCountsForEvent(eventId);
+    res.json({ ok: true, eventId, ...counts });
+  } catch (err) {
+    console.error("RSVP counts failed:", err && err.message ? err.message : err);
+    res.status(500).json({ ok: false, error: "Could not load counts" });
+  }
 });
 
 app.post("/api/rsvp", async (req, res) => {
@@ -137,14 +138,6 @@ app.post("/api/rsvp", async (req, res) => {
       return;
     }
 
-    if (!sheetsConfigured() && !allowMockRsvp()) {
-      res.status(503).json({
-        ok: false,
-        error: "RSVP storage is not connected. Set SHEETS_WEBAPP_URL.",
-      });
-      return;
-    }
-
     const firstName = sanitizeName(body.firstName, 80);
     const lastName = sanitizeName(body.lastName, 80);
     const phone = sanitizePhone(body.phone, 40);
@@ -168,22 +161,14 @@ app.post("/api/rsvp", async (req, res) => {
       lastName,
       phone,
       status,
-      submittedAt: new Date().toISOString(),
     });
 
     res.status(201).json({ ok: true });
   } catch (err) {
-    if (err && err.code === "STORAGE_UNCONFIGURED") {
-      res.status(503).json({
-        ok: false,
-        error: "RSVP storage is not connected. Set SHEETS_WEBAPP_URL.",
-      });
-      return;
-    }
     console.error("RSVP append failed:", err && err.message ? err.message : err);
     res.status(502).json({
       ok: false,
-      error: "Could not save RSVP to Google Sheets.",
+      error: "Could not save RSVP.",
     });
   }
 });
@@ -216,5 +201,5 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Event invitation on http://127.0.0.1:${PORT} storage=${sheetsMode()}`);
+  console.log(`Event invitation on http://127.0.0.1:${PORT} storage=${rsvpStorageMode()}`);
 });
